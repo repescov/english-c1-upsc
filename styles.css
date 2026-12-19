@@ -75,6 +75,7 @@ body {
   display: flex;
   align-items: center;
   gap: 14px;
+  cursor: pointer;
 }
 
 .unit-badges {
@@ -1098,6 +1099,357 @@ body {
   flex: 1;
   height: 1px;
   background: var(--border);
+}
+
+/* ============================================================
+   Main Menu Dashboard
+   ============================================================ */
+.homework-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-blue) 14%, var(--card)), var(--card));
+  border: 1px solid var(--border);
+}
+
+.group-header.group-next {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-orange) 14%, var(--card)), var(--card));
+}
+
+.group-header h2 {
+  font-size: 1.18rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.group-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.group-progress-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--card-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.menu-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  text-align: left;
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  box-shadow: var(--shadow);
+}
+
+.menu-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-blue);
+}
+
+.menu-card.status-done {
+  border-color: color-mix(in srgb, var(--accent-green) 60%, var(--border));
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent-green) 10%, var(--card)), var(--card));
+}
+
+.menu-card.status-partial {
+  border-color: color-mix(in srgb, #facc15 60%, var(--border));
+  background: linear-gradient(160deg, color-mix(in srgb, #facc15 9%, var(--card)), var(--card));
+}
+
+.menu-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.menu-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.menu-page-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--card-soft);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.status-badge.done {
+  background: color-mix(in srgb, var(--accent-green) 18%, transparent);
+  color: var(--accent-green);
+}
+
+.status-badge.partial {
+  background: color-mix(in srgb, #facc15 18%, transparent);
+  color: #facc15;
+}
+
+[data-theme="light"] .status-badge.partial {
+  color: #b45309;
+  background: color-mix(in srgb, #f59e0b 18%, transparent);
+}
+
+.status-badge.todo {
+  background: var(--card-soft);
+  color: var(--text-muted);
+}
+
+.menu-card-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.menu-card-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.menu-card-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Exercise View Nav Bar */
+.exercise-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.exercise-nav-breadcrumb {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.exercise-nav-breadcrumb strong {
+  color: var(--text);
+}
+
+.exercise-nav-arrows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ============================================================
+   New Exercise Types (2a Pronunciation, 3 POS, 4a Choices, 4c Open)
+   ============================================================ */
+.pron-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.word-syllables {
+  display: inline-flex;
+  align-items: center;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px 6px;
+  gap: 2px;
+}
+
+.syl-btn {
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.syl-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent-blue) 18%, transparent);
+}
+
+.syl-btn.stressed {
+  background: color-mix(in srgb, var(--accent-blue) 25%, transparent);
+  color: var(--accent-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.syl-sep {
+  color: var(--border);
+  font-size: 0.8rem;
+  user-select: none;
+}
+
+.sd-group {
+  display: inline-flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.choice-btn {
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.choice-btn:hover:not(:disabled) {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.choice-btn.selected {
+  background: var(--accent-blue-strong);
+  border-color: var(--accent-blue-strong);
+  color: #fff;
+}
+
+.choice-btn.correct {
+  background: var(--accent-green);
+  border-color: var(--accent-green);
+  color: #fff;
+}
+
+.choice-btn.wrong {
+  background: var(--accent-red);
+  border-color: var(--accent-red);
+  color: #fff;
+}
+
+.pos-group {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.pos-btn {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  width: 28px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.pos-btn:hover:not(:disabled) {
+  border-color: var(--accent-orange);
+  color: var(--accent-orange);
+}
+
+.pos-btn.selected {
+  background: var(--accent-orange);
+  border-color: var(--accent-orange);
+  color: #fff;
+}
+
+.pos-btn.correct {
+  background: var(--accent-green);
+  border-color: var(--accent-green);
+  color: #fff;
+}
+
+.pos-btn.wrong {
+  background: var(--accent-red);
+  border-color: var(--accent-red);
+  color: #fff;
+}
+
+.open-4c-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.open-4c-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.92rem;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text);
+  outline: none;
+}
+
+.open-4c-input:focus {
+  border-color: var(--accent-blue);
 }
 
 /* Responsive */

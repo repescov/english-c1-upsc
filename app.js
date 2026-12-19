@@ -79,7 +79,53 @@ const HINTS = {
   "1c_5": "Phrasal verb meaning <em>start suddenly</em> (wars, fires, arguments). Both are Past Simple. Which one is NOT a literal war?",
   "1c_6": "Verb meaning <em>set free</em> (literal) or <em>make information public</em> (metaphorical). (a) passive Past Simple; (b) Present Perfect with <em>just</em>.",
   "1c_7": "Phrasal verb meaning <em>destroy with explosives</em> (literal) or <em>suddenly become a big scandal/argument</em> (metaphorical). Note <em>recently</em> in (b).",
-  "1c_8": "Verb meaning <em>officially announce</em> (state of emergency = literal political/war term) vs. <em>state firmly in personal life</em> (metaphorical)."
+  "1c_8": "Verb meaning <em>officially announce</em> (state of emergency = literal political/war term) vs. <em>state firmly in personal life</em> (metaphorical).",
+
+  // 3B 2a — Pronunciation: stress in word families
+  "2a_3": "Say both aloud: sur-<strong>VIVE</strong> vs. sur-<strong>VI</strong>-vor. Does the main stress stay on the 2nd syllable?",
+  "2a_4": "Words ending in <code>-tion</code> always stress the syllable right before <code>-tion</code> (ex-e-<strong>CU</strong>-tion). Compare with <strong>EX</strong>-e-cute.",
+  "2a_5": "Compare co-<strong>MMAN</strong>-der and co-<strong>MMAN</strong>-ding. Adding <code>-ing</code> rarely shifts word stress.",
+  "2a_6": "Words ending in <code>-ic</code> almost always stress the syllable right before <code>-ic</code> (his-<strong>TO</strong>-ric). Compare with <strong>HIS</strong>-to-ry.",
+  "2a_7": "Compare <strong>CAP</strong>-tive and <strong>CAP</strong>-ture. Both are two-syllable words stressed at the start.",
+  "2a_8": "Compare be-<strong>SIEGE</strong> and be-<strong>SIEGED</strong>. Adding <code>-d/-ed</code> does not change the stressed syllable.",
+  "2a_9": "Compare <strong>VIC</strong>-tor (1st syllable) with vic-<strong>TO</strong>-ri-ous (2nd syllable, right before <code>-ious</code>).",
+  "2a_10": "Compare re-vo-<strong>LU</strong>-tion and re-vo-<strong>LU</strong>-tion-ary (in British English, both keep main stress on the 3rd syllable).",
+
+  // 3B 3 — Language in context: history brought to life
+  "3_2": "Word from the list related to designing/planning: in (a) it means <em>secretly arranging</em> (verb, -ing); in (b) it's a university subject (noun).",
+  "3_3": "Word from the list with two meanings: in (a) <em>follow someone in a royal/official position</em>; in (b) <em>achieve a goal</em>. Notice the grammar after <em>will</em> and <em>Did you</em>!",
+  "3_4": "Word from the list meaning someone who works for a state or household. Look at the article <em>a</em> before both blanks.",
+  "3_5": "Word from the list: in (a) <em>mixing a drink with a spoon</em> (verb after <em>went on</em>); in (b) <em>emotionally moving / exciting</em> (adjective before <em>performance</em>).",
+
+  // 3B 4a — Discourse markers (2): circle the correct option
+  "4a_2": "The second sentence explains/clarifies what was just said (<em>€800 would only just cover my rent</em>). Which marker introduces an explanation?",
+  "4a_3": "The speaker is adding a second, extra reason for not cooking tonight.",
+  "4a_4": "Maths is <em>by far my best subject</em>, so the choice of degree is clear and unsurprising.",
+  "4a_5": "The speaker is summarizing after considering everything (<em>I've read all the applications</em>).",
+  "4a_6": "The speaker is giving a strong justification/reminder (<em>she's been doing the same job for over five years</em>).",
+  "4a_7": "The speaker is returning to an earlier topic after being interrupted.",
+  "4a_8": "Introduces the negative consequence of NOT taking a jacket.",
+
+  // 3B 4b — Discourse markers (2): conversations
+  "4b_2": "Phrase: <code>In other ___</code> = saying the same thing more simply/directly.",
+  "4b_3": "Formal phrase: <code>As ___</code> = concerning / regarding (starts with <code>r</code>).",
+  "4b_4": "Phrase: <code>As a ___ of fact</code> = actually / to tell the truth (starts with <code>m</code>).",
+  "4b_5": "Phrase: <code>On the ___</code> = generally / considering everything (starts with <code>wh</code>).",
+  "4b_6": "Phrase: <code>By the ___</code> = used to introduce a new/unrelated topic (starts with <code>w</code>).",
+  "4b_7": "Phrase: <code>That's to ___</code> = in other words / specifically (starts with <code>s</code>).",
+  "4b_8": "Phrase: <code>In any ___</code> = anyway / regardless of that (starts with <code>c</code>).",
+  "4b_9": "Phrase: <code>on the other ___</code> = introducing a contrasting point (starts with <code>h</code>).",
+  "4b_10": "Phrase: <code>at ___</code> = introducing a positive side of a bad situation (starts with <code>l</code>).",
+
+  // 3B 4c — Discourse markers (2): complete the sentences
+  "4c_1": "<em>After all</em> introduces a strong reason or reminder (e.g. <em>...history often repeats itself / we can learn from previous mistakes</em>).",
+  "4c_2": "<em>all in all</em> summarizes your overall choice (e.g. <em>...I find the Renaissance the most fascinating</em>).",
+  "4c_3": "<em>At least</em> highlights a small positive aspect (e.g. <em>...international organizations are trying to negotiate peace</em>).",
+  "4c_4": "<em>As a matter of fact</em> adds a surprising or specific detail (e.g. <em>...I don't really enjoy historical films / I just watched Gladiator last night</em>).",
+  "4c_5": "<em>Basically</em> gives the main, simple truth (e.g. <em>...I only remember a few famous dates and kings</em>).",
+  "4c_6": "<em>Actually</em> introduces a real or slightly unexpected answer (e.g. <em>...I'd love to meet Leonardo da Vinci</em>).",
+  "4c_7": "<em>As far as ... are concerned</em> expresses your personal opinion on that topic (e.g. <em>...I think they should focus mainly on peacekeeping and disaster relief</em>).",
+  "4c_8": "<em>on the other hand</em> introduces a contrasting disadvantage (e.g. <em>...tickets are expensive and watching at home is much more comfortable</em>)."
 };
 
 const DATA = {
@@ -734,8 +780,162 @@ const DATA = {
         ]
       }
     ]
+  },
+
+  pron2a: {
+    id: "pron2a",
+    title: "2a · Underline the stressed syllables in the pairs of words. Write S (same) or D (different).",
+    subtitle: "3B Pronunciation: stress in word families (Workbook p. 22) — Click the stressed syllable in each word, then choose S or D.",
+    items: [
+      { num: 1, example: true, w1: ["loo", "ter"], s1: 0, w2: ["loo", "ting"], s2: 0, sd: "S" },
+      { num: 2, example: true, w1: ["re", "bel (n)"], s1: 0, w2: ["re", "be", "lli", "ous"], s2: 1, sd: "D" },
+      { num: 3, w1: ["sur", "vive"], s1: 1, w2: ["sur", "vi", "vor"], s2: 1, sd: "S" },
+      { num: 4, w1: ["ex", "e", "cute"], s1: 0, w2: ["ex", "e", "cu", "tion"], s2: 2, sd: "D" },
+      { num: 5, w1: ["co", "mman", "der"], s1: 1, w2: ["co", "mman", "ding"], s2: 1, sd: "S" },
+      { num: 6, w1: ["his", "to", "ry"], s1: 0, w2: ["his", "to", "ric"], s2: 1, sd: "D" },
+      { num: 7, w1: ["cap", "tive"], s1: 0, w2: ["cap", "ture"], s2: 0, sd: "S" },
+      { num: 8, w1: ["be", "siege"], s1: 1, w2: ["be", "sieged"], s2: 1, sd: "S" },
+      { num: 9, w1: ["vic", "tor"], s1: 0, w2: ["vic", "to", "ri", "ous"], s2: 1, sd: "D" },
+      { num: 10, w1: ["re", "vo", "lu", "tion"], s1: 2, w2: ["re", "vo", "lu", "tion", "ary"], s2: 2, sd: "S" }
+    ]
+  },
+
+  lic3: {
+    id: "lic3",
+    title: "3 · Complete each pair of sentences with a word from the list. Write N (noun), V (verb), or A (adjective).",
+    subtitle: "3B Language in Context: history brought to life (Workbook p. 22)",
+    wordBank: [
+      { text: "engineering", example: false },
+      { text: "gripping", example: true },
+      { text: "servant", example: false },
+      { text: "stirring", example: false },
+      { text: "succeed", example: false }
+    ],
+    items: [
+      {
+        num: 1,
+        example: true,
+        a: ["Erin was so scared on the rollercoaster that her hands went white from ", { ex: "gripping" }, " the bar."],
+        posA: "V",
+        b: ["The book I'm reading at the moment is absolutely ", { ex: "gripping" }, " – I can't put it down."],
+        posB: "A"
+      },
+      {
+        num: 2,
+        a: ["They spent a long time ", { id: "3_2a", size: "md", answers: ["engineering"] }, " a secret meeting with the enemy, but in the end they never met."],
+        posA: "V",
+        b: ["My son has nearly finished his degree in ", { id: "3_2b", size: "md", answers: ["engineering"] }, "."],
+        posB: "N"
+      },
+      {
+        num: 3,
+        a: ["Who will ", { id: "3_3a", size: "md", answers: ["succeed"] }, " the Queen as the next monarch?"],
+        posA: "V",
+        b: ["Did you ", { id: "3_3b", size: "md", answers: ["succeed"] }, " in getting a place at the university you want to go to?"],
+        posB: "V"
+      },
+      {
+        num: 4,
+        a: ["As a police officer, Matthew is a ", { id: "3_4a", size: "md", answers: ["servant"] }, " of the government."],
+        posA: "N",
+        b: ["My cousins expect my aunt to do everything for them; they treat her like a ", { id: "3_4b", size: "md", answers: ["servant"] }, "."],
+        posB: "N"
+      },
+      {
+        num: 5,
+        a: ["Lucas didn't say anything; he just went on ", { id: "3_5a", size: "md", answers: ["stirring"] }, " his tea."],
+        posA: "V",
+        b: ["The orchestra and choir gave a ", { id: "3_5b", size: "md", answers: ["stirring"] }, " performance of Carl Orff's <em>Carmina Burana</em>."],
+        posB: "A"
+      }
+    ]
+  },
+
+  grammar4a: {
+    id: "grammar4a",
+    title: "4a · Circle the correct discourse marker.",
+    subtitle: "3B Grammar: discourse markers (2): adverbs and adverbial expressions (Workbook p. 22)",
+    items: [
+      { num: 1, example: true, before: "", options: ["Basically", "At least"], answer: "Basically", after: ", Sam and Ella are incompatible – they have absolutely nothing in common." },
+      { num: 2, before: "I couldn't get by on what my brother earns. ", options: ["I mean", "Incidentally"], answer: "I mean", after: ", €800 would only just cover my rent!" },
+      { num: 3, before: "I don't feel like cooking tonight. ", options: ["Besides", "On the whole"], answer: "Besides", after: ", there's nothing in the fridge." },
+      { num: 4, before: "", options: ["Obviously", "Regarding"], answer: "Obviously", after: ", I'm going to study maths at university as it's by far my best subject." },
+      { num: 5, before: "I've read all the applications and ", options: ["by the way", "all in all"], answer: "all in all", after: ", I think Adam is the best person for the job." },
+      { num: 6, before: "Alex should have been promoted by now. ", options: ["Anyway", "After all"], answer: "After all", after: ", she's been doing the same job for over five years." },
+      { num: 7, before: "", options: ["As I was saying", "Talking of"], answer: "As I was saying", after: " before I was interrupted, we need to make a decision." },
+      { num: 8, before: "You'll need to take a jacket, ", options: ["that is", "otherwise"], answer: "otherwise", after: " you might be cold later." }
+    ]
+  },
+
+  grammar4b: {
+    id: "grammar4b",
+    title: "4b · Complete the conversations with a discourse marker.",
+    subtitle: "3B Grammar: discourse markers (2) (Workbook p. 23) — Type the full missing word.",
+    items: [
+      { num: 1, example: true, a: "Have you got your tickets for the Taylor Swift concert yet?", bBefore: "Yes, I have. ", exampleAns: "Talking", bAfter: " of the concert, have you heard her new album yet?" },
+      { num: 2, a: "How did your interview go?", bBefore: "Better than I expected. In other ", clue: "w...", bAfter: ", I got the job!", answers: ["words"] },
+      { num: 3, a: "Could you tell us about our accommodation?", bBefore: "As ", clue: "r...", bAfter: " sleeping arrangements, you'll be staying at a youth hostel.", answers: ["regards"] },
+      { num: 4, a: "Are you going to Jay's party on Saturday?", bBefore: "No, I'm not. As a ", clue: "m...", bAfter: " of fact, I haven't been invited.", answers: ["matter"] },
+      { num: 5, a: "Was it a good meeting with management?", bBefore: "On the ", clue: "wh...", bAfter: ", I think it went well, but there are still some areas of disagreement.", answers: ["whole"] },
+      { num: 6, a: "Thanks for filling me in on what I missed.", bBefore: "No problem. By the ", clue: "w...", bAfter: ", there's another meeting on Wednesday. Did you know?", answers: ["way"] },
+      { num: 7, a: "Can we talk about this with our colleagues?", bBefore: "No, this is confidential information. That's to ", clue: "s...", bAfter: ", you mustn't mention it to anyone.", answers: ["say"] },
+      { num: 8, a: "Did you buy anything in the sales?", bBefore: "No, I didn't see anything I liked. In any ", clue: "c...", bAfter: ", I can't really afford any new clothes at the moment.", answers: ["case"] },
+      { num: 9, a: "What's it like to be famous?", bBefore: "Well, of course it's great that people like my music, but on the other ", clue: "h...", bAfter: ", the media attention is very tiring.", answers: ["hand"] },
+      { num: 10, a: "We're going to Lucy and George's for dinner on Saturday.", bBefore: "Well, they aren't my favourite couple, but at ", clue: "l...", bAfter: " we won't have to cook.", answers: ["least"] }
+    ]
+  },
+
+  grammar4c: {
+    id: "grammar4c",
+    title: "4c · Complete the sentences in a suitable way.",
+    subtitle: "3B Grammar: discourse markers (2) — personal responses (Workbook p. 23)",
+    items: [
+      { num: 1, prompt: "It's important to learn about the past. After all," },
+      { num: 2, prompt: "It's hard to say what my favourite period in history is, but all in all," },
+      { num: 3, prompt: "There are many areas of conflict in the world. At least," },
+      { num: 4, prompt: "What's my favourite historical film? As a matter of fact," },
+      { num: 5, prompt: "I don't remember much about history lessons at school. Basically," },
+      { num: 6, prompt: "I was once asked which character from history I'd like to meet. Actually," },
+      { num: 7, prompt: "As far as my country's armed forces are concerned," },
+      { num: 8, prompt: "On the one hand, it's great seeing a film on the big screen in a cinema, but on the other hand," }
+    ]
   }
 };
+
+const HOMEWORK_GROUPS = [
+  {
+    id: "tema-21-12-2026",
+    title: "Tema 21.12.2026",
+    subtitle: "Unit 3A & 3B · Grammar Ex. 5 & Vocabulary (WB pp. 19–21)",
+    style: "group-main",
+    exercises: [
+      { id: "vocab3c", code: "3c", unit: "3A", page: "WB p. 19", title: "Vocabulary: phrases with get", desc: "Complete sentences with a particle (11 items)" },
+      { id: "grammar5a", code: "5a", unit: "3A", page: "WB p. 19", title: "Grammar: get (word order)", desc: "Order the words to complete the sentences (7 items)" },
+      { id: "grammar5b", code: "5b", unit: "3A", page: "WB p. 20", title: "Grammar: get (conversations)", desc: "Correct form of get and the words in brackets (9 items)" },
+      { id: "grammar5c", code: "5c", unit: "3A", page: "WB p. 20", title: "Grammar: get (questions)", desc: "Complete questions using the word bank (9 items)" },
+      { id: "grammar5d", code: "5d", unit: "3A", page: "WB p. 20", title: "Grammar: about you (open)", desc: "Answer six of the questions in 5c about you (6 answers)" },
+      { id: "vocab1a", code: "1a", unit: "3B", page: "WB p. 21", title: "Vocabulary: conflict & warfare", desc: "Complete sentences from the word bank (9 items)" },
+      { id: "vocab1b", code: "1b", unit: "3B", page: "WB p. 21", title: "Vocabulary: conflict & warfare", desc: "Complete words from letter clues (10 items)" },
+      { id: "vocab1c", code: "1c", unit: "3B", page: "WB p. 21", title: "Vocabulary: literal vs. metaphorical", desc: "Verb forms + circle metaphorical sentences (7 pairs)" }
+    ]
+  },
+  {
+    id: "unit-3b-next",
+    title: "Unit 3B · Următoarele exerciții",
+    subtitle: "Pronunciation, Language in Context & Discourse Markers (WB pp. 22–23)",
+    style: "group-next",
+    exercises: [
+      { id: "pron2a", code: "2a", unit: "3B", page: "WB p. 22", title: "Pronunciation: word stress", desc: "Mark stressed syllables & choose Same (S) or Different (D)" },
+      { id: "lic3", code: "3", unit: "3B", page: "WB p. 22", title: "Language in Context: history", desc: "Word bank + Noun (N), Verb (V), or Adjective (A)" },
+      { id: "grammar4a", code: "4a", unit: "3B", page: "WB p. 22", title: "Grammar: discourse markers (choice)", desc: "Circle the correct discourse marker (7 items)" },
+      { id: "grammar4b", code: "4b", unit: "3B", page: "WB p. 23", title: "Grammar: discourse markers (dialogues)", desc: "Complete conversations with a discourse marker (9 items)" },
+      { id: "grammar4c", code: "4c", unit: "3B", page: "WB p. 23", title: "Grammar: complete sentences (open)", desc: "Finish 8 sentences with discourse markers in your own words" }
+    ]
+  }
+];
+
+const ALL_EXERCISES = HOMEWORK_GROUPS.flatMap((g) => g.exercises.map((ex) => ({ ...ex, groupTitle: g.title })));
+const GRADED_SECTIONS = ["vocab3c", "grammar5a", "grammar5b", "grammar5c", "vocab1a", "vocab1b", "vocab1c", "pron2a", "lic3", "grammar4a", "grammar4b"];
 
 const THEME_KEY = "ef4_adv_wb_theme";
 const GUEST_DISMISSED_KEY = "ef4_adv_wb_guest_seen";
@@ -745,7 +945,10 @@ function createEmptyProgress() {
     inputs: {},
     order: {},       // { "5a_2": [idx, idx, ...] }
     meta: {},        // { "1c_2": "a" | "b" }
+    choices: {},     // { "2a_3": "S", "3_2a_pos": "V", "4a_2": "I mean" }
+    stress: {},      // { "2a_3_1": 1, "2a_3_2": 1 }
     open5d: Array.from({ length: 6 }, (_, i) => ({ q: i + 1, text: "" })),
+    open4c: Array.from({ length: 8 }, () => ""),
     checked: {}      // { sectionId: true }
   };
 }
@@ -760,7 +963,7 @@ function loadTheme() {
 
 let state = { ...createEmptyProgress(), theme: loadTheme() };
 let lastFocusedInput = null;
-let activeTab = "all";
+let currentView = "menu"; // "menu" or exerciseId
 const openHints = new Set();
 
 function renderHintBtn(key) {
@@ -837,7 +1040,10 @@ function saveState() {
         inputs: state.inputs,
         order: state.order,
         meta: state.meta,
+        choices: state.choices,
+        stress: state.stress,
         open5d: state.open5d,
+        open4c: state.open4c,
         checked: state.checked
       };
       const { error } = await sbClient.from("homework_progress").upsert(
@@ -880,7 +1086,10 @@ async function loadCloudProgress(user) {
       inputs: saved.inputs || empty.inputs,
       order: saved.order || empty.order,
       meta: saved.meta || empty.meta,
+      choices: saved.choices || empty.choices,
+      stress: saved.stress || empty.stress,
       open5d: Array.isArray(saved.open5d) && saved.open5d.length === 6 ? saved.open5d : empty.open5d,
+      open4c: Array.isArray(saved.open4c) && saved.open4c.length === 8 ? saved.open4c : empty.open4c,
       checked: saved.checked || empty.checked,
       theme: state.theme
     };
@@ -1384,21 +1593,225 @@ function renderVocab3B() {
   `;
 }
 
+function renderPron2a() {
+  const sec = DATA.pron2a;
+  const rows = sec.items
+    .map((item) => {
+      const key = `2a_${item.num}`;
+      const renderWord = (syls, wordIdx, exStress) => {
+        const sKey = `${key}_${wordIdx}`;
+        const picked = item.example ? exStress : state.stress[sKey];
+        const parts = syls
+          .map((s, idx) => {
+            const cls = picked === idx ? "syl-btn stressed" : "syl-btn";
+            return `<button type="button" class="${cls}" data-stress-key="${sKey}" data-syl-idx="${idx}" ${item.example ? "disabled" : ""}>${escapeHtml(s)}</button>`;
+          })
+          .join(`<span class="syl-sep">|</span>`);
+        return `<span class="word-syllables">${parts}</span>`;
+      };
+
+      const pickedSD = item.example ? item.sd : state.choices[key] || "";
+      const sBtn = `<button type="button" class="choice-btn ${pickedSD === "S" ? "selected" : ""}" data-choice-key="${key}" data-choice-val="S" data-section="pron2a" ${item.example ? "disabled" : ""}>S</button>`;
+      const dBtn = `<button type="button" class="choice-btn ${pickedSD === "D" ? "selected" : ""}" data-choice-key="${key}" data-choice-val="D" data-section="pron2a" ${item.example ? "disabled" : ""}>D</button>`;
+
+      return `
+        <div class="item-row ${item.example ? "example-row" : ""}" id="row-${key}">
+          <span class="item-num">${item.num}</span>
+          <div class="item-body">
+            <div class="pron-row">
+              ${renderWord(item.w1, 1, item.s1)}
+              ${renderWord(item.w2, 2, item.s2)}
+              <div class="sd-group">${sBtn}${dBtn}</div>
+            </div>
+            <span class="correction-hint" id="hint-${key}" hidden></span>
+            ${item.example ? "" : renderHintBox(key)}
+          </div>
+          ${item.example ? "" : renderHintBtn(key)}
+        </div>`;
+    })
+    .join("");
+
+  return `
+    <article class="exercise-card unit-3b-card" id="card-pron2a">
+      ${renderCardHeader("pron2a", "2a", sec.title, sec.subtitle, true)}
+      <div class="items-list">${rows}</div>
+    </article>
+  `;
+}
+
+function renderLic3() {
+  const sec = DATA.lic3;
+  const rows = sec.items
+    .map((item) => {
+      const key = `3_${item.num}`;
+      const renderPosBtns = (subKey, examplePos) => {
+        const picked = item.example ? examplePos : state.choices[subKey] || "";
+        return `<span class="pos-group">${["N", "V", "A"]
+          .map(
+            (pos) =>
+              `<button type="button" class="pos-btn ${picked === pos ? "selected" : ""}" data-choice-key="${subKey}" data-choice-val="${pos}" data-section="lic3" ${
+                item.example ? "disabled" : ""
+              }>${pos}</button>`
+          )
+          .join("")}</span><span class="correction-hint" id="hint-${subKey}" hidden></span>`;
+      };
+
+      return `
+        <div class="pair-card ${item.example ? "example-row" : ""}" id="row-${key}">
+          <div class="pair-sub">
+            <span class="item-num">${item.num}a</span>
+            <div class="item-body">${renderInlineParts(item.a, "lic3")} ${renderPosBtns(`${key}a_pos`, item.posA)}</div>
+            ${item.example ? "" : renderHintBtn(key)}
+          </div>
+          <div class="pair-sub">
+            <span class="item-num">${item.num}b</span>
+            <div class="item-body">${renderInlineParts(item.b, "lic3")} ${renderPosBtns(`${key}b_pos`, item.posB)}</div>
+          </div>
+          ${item.example ? "" : renderHintBox(key)}
+        </div>`;
+    })
+    .join("");
+
+  return `
+    <article class="exercise-card unit-3b-card" id="card-lic3">
+      ${renderCardHeader("lic3", "3", sec.title, sec.subtitle, true)}
+      ${renderWordBank(sec.wordBank, "lic3")}
+      <div class="items-list">${rows}</div>
+    </article>
+  `;
+}
+
+function renderGrammar4a() {
+  const sec = DATA.grammar4a;
+  const rows = sec.items
+    .map((item) => {
+      const key = `4a_${item.num}`;
+      const picked = item.example ? item.answer : state.choices[key] || "";
+      const opts = item.options
+        .map(
+          (opt) =>
+            `<button type="button" class="choice-btn ${picked === opt ? "selected" : ""}" data-choice-key="${key}" data-choice-val="${escapeHtml(
+              opt
+            )}" data-section="grammar4a" ${item.example ? "disabled" : ""}>${escapeHtml(opt)}</button>`
+        )
+        .join(" / ");
+
+      return `
+        <div class="item-row ${item.example ? "example-row" : ""}" id="row-${key}">
+          <span class="item-num">${item.num}</span>
+          <div class="item-body">
+            ${item.before}${opts}${item.after}
+            <span class="correction-hint" id="hint-${key}" hidden></span>
+            ${item.example ? "" : renderHintBox(key)}
+          </div>
+          ${item.example ? "" : renderHintBtn(key)}
+        </div>`;
+    })
+    .join("");
+
+  return `
+    <article class="exercise-card unit-3b-card" id="card-grammar4a">
+      ${renderCardHeader("grammar4a", "4a", sec.title, sec.subtitle, true)}
+      <div class="items-list">${rows}</div>
+    </article>
+  `;
+}
+
+function renderGrammar4b() {
+  const sec = DATA.grammar4b;
+  const rows = sec.items
+    .map((item) => {
+      if (item.example) {
+        return `
+          <div class="item-row example-row">
+            <span class="item-num">${item.num}</span>
+            <div class="item-body dialogue">
+              <div class="dialogue-line"><span class="speaker">A</span><span>${item.a}</span></div>
+              <div class="dialogue-line"><span class="speaker b">B</span><span>${item.bBefore}<span class="example-answer">${item.exampleAns}</span>${item.bAfter}</span></div>
+            </div>
+          </div>`;
+      }
+      const id = `4b_${item.num}`;
+      const val = escapeHtml(state.inputs[id] || "");
+      return `
+        <div class="item-row" id="row-${id}">
+          <span class="item-num">${item.num}</span>
+          <div class="item-body dialogue">
+            <div class="dialogue-line"><span class="speaker">A</span><span>${item.a}</span></div>
+            <div class="dialogue-line">
+              <span class="speaker b">B</span>
+              <span>${item.bBefore}<span class="letter-pattern">${item.clue}</span><input type="text" class="blank-input md" data-id="${id}" data-section="grammar4b" value="${val}" autocomplete="off" spellcheck="false" /><span class="correction-hint" id="hint-${id}" hidden></span>${item.bAfter}</span>
+            </div>
+            ${renderHintBox(id)}
+          </div>
+          ${renderHintBtn(id)}
+        </div>`;
+    })
+    .join("");
+
+  return `
+    <article class="exercise-card unit-3b-card" id="card-grammar4b">
+      ${renderCardHeader("grammar4b", "4b", sec.title, sec.subtitle, true)}
+      <div class="items-list">${rows}</div>
+    </article>
+  `;
+}
+
+function renderGrammar4c() {
+  const sec = DATA.grammar4c;
+  const rows = sec.items
+    .map((item, idx) => {
+      const key = `4c_${item.num}`;
+      const val = escapeHtml((state.open4c && state.open4c[idx]) || "");
+      return `
+        <div class="item-row" id="row-${key}">
+          <span class="item-num">${item.num}</span>
+          <div class="item-body open-4c-row">
+            <div>${item.prompt}</div>
+            <input type="text" class="open-4c-input" data-open-4c="${idx}" value="${val}" placeholder="Complete the sentence in your own words..." />
+            ${renderHintBox(key)}
+          </div>
+          ${renderHintBtn(key)}
+        </div>`;
+    })
+    .join("");
+
+  return `
+    <article class="exercise-card unit-3b-card" id="card-grammar4c">
+      <div class="exercise-header">
+        <div>
+          <div class="exercise-title">
+            <span class="ex-letter">4c</span>
+            <h3>${sec.title}</h3>
+          </div>
+          <p class="exercise-subtitle">${sec.subtitle}</p>
+        </div>
+        <div class="exercise-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="copy-4c-btn">Copy My 8 Sentences</button>
+        </div>
+      </div>
+      <div class="items-list">${rows}</div>
+    </article>
+  `;
+}
+
 /* ============================================================
    Checking & Scoring Logic
    ============================================================ */
 function evaluateSection(sectionId, showVisual = true) {
   let correct = 0;
   let total = 0;
+  let filled = 0;
 
-  if (sectionId === "vocab3c" || sectionId === "grammar5b" || sectionId === "vocab1a" || sectionId === "vocab1b") {
-    const prefixMap = { vocab3c: "3c", grammar5b: "5b", vocab1a: "1a", vocab1b: "1b" };
+  if (sectionId === "vocab3c" || sectionId === "grammar5b" || sectionId === "vocab1a" || sectionId === "vocab1b" || sectionId === "grammar4b") {
+    const prefixMap = { vocab3c: "3c", grammar5b: "5b", vocab1a: "1a", vocab1b: "1b", grammar4b: "4b" };
     const pref = prefixMap[sectionId];
     DATA[sectionId].items.forEach((item) => {
       if (item.example) return;
       total++;
       const id = `${pref}_${item.num}`;
       const val = state.inputs[id] || "";
+      if (val.trim()) filled++;
       const ok = isMatch(val, item.answers);
       if (ok) correct++;
       if (showVisual) {
@@ -1427,6 +1840,7 @@ function evaluateSection(sectionId, showVisual = true) {
       total++;
       const key = `5a_${item.num}`;
       const indices = state.order[key] || [];
+      if (indices.length > 0) filled++;
       const built = indices.map((i) => item.words[i]).join(" ");
       const ok = isMatch(built, item.answers);
       if (ok) correct++;
@@ -1453,7 +1867,9 @@ function evaluateSection(sectionId, showVisual = true) {
       item.parts.forEach((p) => {
         if (typeof p === "object" && p.id) {
           total++;
-          const ok = isMatch(state.inputs[p.id] || "", p.answers);
+          const val = state.inputs[p.id] || "";
+          if (val.trim()) filled++;
+          const ok = isMatch(val, p.answers);
           if (ok) correct++;
           else itemAllOk = false;
           if (showVisual) {
@@ -1485,11 +1901,12 @@ function evaluateSection(sectionId, showVisual = true) {
     DATA.vocab1c.items.forEach((item) => {
       if (item.example) return;
       const key = `1c_${item.num}`;
-      // Check verb blanks
       [...item.a, ...item.b].forEach((p) => {
         if (typeof p === "object" && p.id) {
           total++;
-          const ok = isMatch(state.inputs[p.id] || "", p.answers);
+          const val = state.inputs[p.id] || "";
+          if (val.trim()) filled++;
+          const ok = isMatch(val, p.answers);
           if (ok) correct++;
           if (showVisual) {
             const input = document.querySelector(`input[data-id="${p.id}"]`);
@@ -1508,9 +1925,9 @@ function evaluateSection(sectionId, showVisual = true) {
           }
         }
       });
-      // Check metaphorical selection
       total++;
       const picked = state.meta[key] || "";
+      if (picked) filled++;
       const metaOk = picked === item.metaAnswer;
       if (metaOk) correct++;
       if (showVisual) {
@@ -1533,6 +1950,117 @@ function evaluateSection(sectionId, showVisual = true) {
         }
       }
     });
+  } else if (sectionId === "pron2a") {
+    DATA.pron2a.items.forEach((item) => {
+      if (item.example) return;
+      total++;
+      const key = `2a_${item.num}`;
+      const picked = state.choices[key] || "";
+      if (picked || state.stress[`${key}_1`] !== undefined || state.stress[`${key}_2`] !== undefined) filled++;
+      const ok = picked === item.sd;
+      if (ok) correct++;
+      if (showVisual) {
+        const row = document.getElementById(`row-${key}`);
+        const hint = document.getElementById(`hint-${key}`);
+        const btns = document.querySelectorAll(`button[data-choice-key="${key}"]`);
+        btns.forEach((b) => {
+          b.classList.remove("correct", "wrong");
+          if (b.dataset.choiceVal === picked) b.classList.add(ok ? "correct" : "wrong");
+        });
+        if (row && hint) {
+          row.classList.remove("state-correct", "state-wrong");
+          row.classList.add(ok ? "state-correct" : "state-wrong");
+          if (ok) {
+            hint.hidden = true;
+          } else {
+            hint.textContent = `✓ ${item.sd} (${item.w1[item.s1].toUpperCase()} / ${item.w2[item.s2].toUpperCase()})`;
+            hint.hidden = false;
+          }
+        }
+      }
+    });
+  } else if (sectionId === "lic3") {
+    DATA.lic3.items.forEach((item) => {
+      if (item.example) return;
+      const key = `3_${item.num}`;
+      [...item.a, ...item.b].forEach((p) => {
+        if (typeof p === "object" && p.id) {
+          total++;
+          const val = state.inputs[p.id] || "";
+          if (val.trim()) filled++;
+          const ok = isMatch(val, p.answers);
+          if (ok) correct++;
+          if (showVisual) {
+            const input = document.querySelector(`input[data-id="${p.id}"]`);
+            const hint = document.getElementById(`hint-${p.id}`);
+            if (input && hint) {
+              input.classList.remove("correct", "wrong");
+              if (ok) {
+                input.classList.add("correct");
+                hint.hidden = true;
+              } else {
+                input.classList.add("wrong");
+                hint.textContent = `✓ ${p.answers[0]}`;
+                hint.hidden = false;
+              }
+            }
+          }
+        }
+      });
+      [
+        { subKey: `${key}a_pos`, ans: item.posA },
+        { subKey: `${key}b_pos`, ans: item.posB }
+      ].forEach(({ subKey, ans }) => {
+        total++;
+        const picked = state.choices[subKey] || "";
+        if (picked) filled++;
+        const ok = picked === ans;
+        if (ok) correct++;
+        if (showVisual) {
+          const btns = document.querySelectorAll(`button[data-choice-key="${subKey}"]`);
+          const hint = document.getElementById(`hint-${subKey}`);
+          btns.forEach((b) => {
+            b.classList.remove("correct", "wrong");
+            if (b.dataset.choiceVal === picked) b.classList.add(ok ? "correct" : "wrong");
+          });
+          if (hint) {
+            if (ok) hint.hidden = true;
+            else {
+              hint.textContent = `✓ ${ans}`;
+              hint.hidden = false;
+            }
+          }
+        }
+      });
+    });
+  } else if (sectionId === "grammar4a") {
+    DATA.grammar4a.items.forEach((item) => {
+      if (item.example) return;
+      total++;
+      const key = `4a_${item.num}`;
+      const picked = state.choices[key] || "";
+      if (picked) filled++;
+      const ok = picked === item.answer;
+      if (ok) correct++;
+      if (showVisual) {
+        const row = document.getElementById(`row-${key}`);
+        const hint = document.getElementById(`hint-${key}`);
+        const btns = document.querySelectorAll(`button[data-choice-key="${key}"]`);
+        btns.forEach((b) => {
+          b.classList.remove("correct", "wrong");
+          if (b.dataset.choiceVal === picked) b.classList.add(ok ? "correct" : "wrong");
+        });
+        if (row && hint) {
+          row.classList.remove("state-correct", "state-wrong");
+          row.classList.add(ok ? "state-correct" : "state-wrong");
+          if (ok) hint.hidden = true;
+          else {
+            hint.textContent = `✓ ${item.answer}`;
+            hint.hidden = false;
+          }
+        }
+      }
+    });
   }
 
   const badge = document.getElementById(`score-${sectionId}`);
@@ -1540,12 +2068,32 @@ function evaluateSection(sectionId, showVisual = true) {
     badge.textContent = `${correct} / ${total}`;
     badge.classList.toggle("perfect", total > 0 && correct === total);
   }
-  return { correct, total };
+  return { filled, correct, total };
+}
+
+function getExerciseProgress(exId) {
+  if (exId === "grammar5d") {
+    const filled = (state.open5d || []).filter((x) => (x.text || "").trim().length > 0).length;
+    const total = 6;
+    const status = filled === total ? "done" : filled > 0 ? "partial" : "todo";
+    return { filled, correct: filled, total, status, isOpen: true };
+  }
+  if (exId === "grammar4c") {
+    const filled = (state.open4c || []).filter((x) => (x || "").trim().length > 0).length;
+    const total = 8;
+    const status = filled === total ? "done" : filled > 0 ? "partial" : "todo";
+    return { filled, correct: filled, total, status, isOpen: true };
+  }
+  const res = evaluateSection(exId, false);
+  let status = "todo";
+  if (res.total > 0 && res.correct === res.total) status = "done";
+  else if (res.filled > 0) status = "partial";
+  return { ...res, status, isOpen: false };
 }
 
 function showAnswersForSection(sectionId) {
-  if (sectionId === "vocab3c" || sectionId === "grammar5b" || sectionId === "vocab1a" || sectionId === "vocab1b") {
-    const prefixMap = { vocab3c: "3c", grammar5b: "5b", vocab1a: "1a", vocab1b: "1b" };
+  if (sectionId === "vocab3c" || sectionId === "grammar5b" || sectionId === "vocab1a" || sectionId === "vocab1b" || sectionId === "grammar4b") {
+    const prefixMap = { vocab3c: "3c", grammar5b: "5b", vocab1a: "1a", vocab1b: "1b", grammar4b: "4b" };
     const pref = prefixMap[sectionId];
     DATA[sectionId].items.forEach((item) => {
       if (item.example) return;
@@ -1581,6 +2129,29 @@ function showAnswersForSection(sectionId) {
       });
       state.meta[`1c_${item.num}`] = item.metaAnswer;
     });
+  } else if (sectionId === "pron2a") {
+    DATA.pron2a.items.forEach((item) => {
+      if (item.example) return;
+      const key = `2a_${item.num}`;
+      state.stress[`${key}_1`] = item.s1;
+      state.stress[`${key}_2`] = item.s2;
+      state.choices[key] = item.sd;
+    });
+  } else if (sectionId === "lic3") {
+    DATA.lic3.items.forEach((item) => {
+      if (item.example) return;
+      const key = `3_${item.num}`;
+      [...item.a, ...item.b].forEach((p) => {
+        if (typeof p === "object" && p.id) state.inputs[p.id] = p.answers[0];
+      });
+      state.choices[`${key}a_pos`] = item.posA;
+      state.choices[`${key}b_pos`] = item.posB;
+    });
+  } else if (sectionId === "grammar4a") {
+    DATA.grammar4a.items.forEach((item) => {
+      if (item.example) return;
+      state.choices[`4a_${item.num}`] = item.answer;
+    });
   }
   state.checked[sectionId] = true;
   saveState();
@@ -1589,8 +2160,8 @@ function showAnswersForSection(sectionId) {
 }
 
 function resetSection(sectionId) {
-  if (sectionId === "vocab3c" || sectionId === "grammar5b" || sectionId === "vocab1a" || sectionId === "vocab1b") {
-    const prefixMap = { vocab3c: "3c", grammar5b: "5b", vocab1a: "1a", vocab1b: "1b" };
+  if (sectionId === "vocab3c" || sectionId === "grammar5b" || sectionId === "vocab1a" || sectionId === "vocab1b" || sectionId === "grammar4b") {
+    const prefixMap = { vocab3c: "3c", grammar5b: "5b", vocab1a: "1a", vocab1b: "1b", grammar4b: "4b" };
     const pref = prefixMap[sectionId];
     DATA[sectionId].items.forEach((item) => {
       if (!item.example) delete state.inputs[`${pref}_${item.num}`];
@@ -1614,6 +2185,28 @@ function resetSection(sectionId) {
       });
       delete state.meta[`1c_${item.num}`];
     });
+  } else if (sectionId === "pron2a") {
+    DATA.pron2a.items.forEach((item) => {
+      if (item.example) return;
+      const key = `2a_${item.num}`;
+      delete state.stress[`${key}_1`];
+      delete state.stress[`${key}_2`];
+      delete state.choices[key];
+    });
+  } else if (sectionId === "lic3") {
+    DATA.lic3.items.forEach((item) => {
+      if (item.example) return;
+      const key = `3_${item.num}`;
+      [...item.a, ...item.b].forEach((p) => {
+        if (typeof p === "object" && p.id) delete state.inputs[p.id];
+      });
+      delete state.choices[`${key}a_pos`];
+      delete state.choices[`${key}b_pos`];
+    });
+  } else if (sectionId === "grammar4a") {
+    DATA.grammar4a.items.forEach((item) => {
+      if (!item.example) delete state.choices[`4a_${item.num}`];
+    });
   }
   delete state.checked[sectionId];
   saveState();
@@ -1622,42 +2215,24 @@ function resetSection(sectionId) {
 }
 
 function updateScoresAndBanks() {
-  const sections = ["vocab3c", "grammar5a", "grammar5b", "grammar5c", "vocab1a", "vocab1b", "vocab1c"];
   let totalCorrect = 0;
   let totalAll = 0;
 
-  const groupTotals = {
-    "3c": { c: 0, t: 0 },
-    "5": { c: 0, t: 0 },
-    "3b": { c: 0, t: 0 }
-  };
-
-  sections.forEach((sec) => {
-    const res = evaluateSection(sec, Boolean(state.checked[sec]));
+  GRADED_SECTIONS.forEach((sec) => {
+    const isVisible = currentView === sec;
+    const res = evaluateSection(sec, isVisible && Boolean(state.checked[sec]));
     totalCorrect += res.correct;
     totalAll += res.total;
-    if (sec === "vocab3c") {
-      groupTotals["3c"].c += res.correct;
-      groupTotals["3c"].t += res.total;
-    } else if (sec.startsWith("grammar5")) {
-      groupTotals["5"].c += res.correct;
-      groupTotals["5"].t += res.total;
-    } else {
-      groupTotals["3b"].c += res.correct;
-      groupTotals["3b"].t += res.total;
-    }
   });
 
-  document.getElementById("global-score-text").textContent = `${totalCorrect} / ${totalAll} correct`;
+  const scoreEl = document.getElementById("global-score-text");
+  if (scoreEl) scoreEl.textContent = `${totalCorrect} / ${totalAll} correct`;
   const pct = totalAll ? Math.round((totalCorrect / totalAll) * 100) : 0;
-  document.getElementById("global-progress-fill").style.width = `${pct}%`;
-
-  document.getElementById("count-3c").textContent = `${groupTotals["3c"].c}/${groupTotals["3c"].t}`;
-  document.getElementById("count-5").textContent = `${groupTotals["5"].c}/${groupTotals["5"].t}`;
-  document.getElementById("count-3b").textContent = `${groupTotals["3b"].c}/${groupTotals["3b"].t}`;
+  const barEl = document.getElementById("global-progress-fill");
+  if (barEl) barEl.style.width = `${pct}%`;
 
   // Dim used word-bank chips dynamically
-  ["grammar5c", "vocab1a", "vocab1c"].forEach((secId) => {
+  ["grammar5c", "vocab1a", "vocab1c", "lic3"].forEach((secId) => {
     const allInputs = Array.from(document.querySelectorAll(`input[data-section="${secId}"]`))
       .map((el) => normalize(el.value))
       .join(" | ");
@@ -1672,22 +2247,106 @@ function updateScoresAndBanks() {
 }
 
 /* ============================================================
-   Main Render & Event Delegation
+   Main Menu & Exercise View Renderers
    ============================================================ */
-function applyTabVisibility() {
-  document.querySelectorAll(".section-group").forEach((el) => {
-    const grp = el.dataset.group;
-    el.classList.toggle("hidden", activeTab !== "all" && activeTab !== grp);
-  });
-  document.querySelectorAll("#section-tabs .tab").forEach((t) => {
-    t.classList.toggle("active", t.dataset.tab === activeTab);
-  });
+function renderSingleCard(exId) {
+  if (exId === "pron2a") return renderPron2a();
+  if (exId === "lic3") return renderLic3();
+  if (exId === "grammar4a") return renderGrammar4a();
+  if (exId === "grammar4b") return renderGrammar4b();
+  if (exId === "grammar4c") return renderGrammar4c();
+
+  const temp = document.createElement("div");
+  if (exId === "vocab3c") temp.innerHTML = renderVocab3c();
+  else if (exId.startsWith("grammar5")) temp.innerHTML = renderGrammar5();
+  else temp.innerHTML = renderVocab3B();
+  const card = temp.querySelector(`#card-${exId}`);
+  return card ? card.outerHTML : "";
+}
+
+function renderMainMenu() {
+  return HOMEWORK_GROUPS.map((group) => {
+    let completedCount = 0;
+    const cardsHtml = group.exercises
+      .map((ex) => {
+        const prog = getExerciseProgress(ex.id);
+        if (prog.status === "done") completedCount++;
+
+        const statusMeta =
+          prog.status === "done"
+            ? { cls: "done", label: "✓ Rezolvat" }
+            : prog.status === "partial"
+            ? { cls: "partial", label: "◐ Parțial" }
+            : { cls: "todo", label: "○ Neînceput" };
+
+        const unitCls = ex.unit === "3B" ? "badge-3b" : "badge-3a";
+        const progressLabel = prog.isOpen
+          ? `${prog.filled} / ${prog.total} scrise`
+          : `${prog.correct} / ${prog.total} corecte`;
+
+        return `
+          <button type="button" class="menu-card status-${prog.status}" data-open-ex="${ex.id}">
+            <div class="menu-card-top">
+              <div class="menu-card-badges">
+                <span class="badge ${unitCls}" style="padding:3px 7px;font-size:0.72rem;">${ex.unit} · ${ex.code}</span>
+                <span class="menu-page-tag">${ex.page}</span>
+              </div>
+              <span class="status-badge ${statusMeta.cls}">${statusMeta.label}</span>
+            </div>
+            <div class="menu-card-title">${ex.title}</div>
+            <div class="menu-card-desc">${ex.desc}</div>
+            <div class="menu-card-footer">
+              <span>${progressLabel}</span>
+              <span>Deschide →</span>
+            </div>
+          </button>`;
+      })
+      .join("");
+
+    return `
+      <section class="homework-group">
+        <div class="group-header ${group.style}">
+          <div>
+            <h2>${group.title}</h2>
+            <p class="subtitle">${group.subtitle}</p>
+          </div>
+          <div class="group-meta">
+            <span class="group-progress-badge">${completedCount} / ${group.exercises.length} rezolvate</span>
+          </div>
+        </div>
+        <div class="menu-grid">${cardsHtml}</div>
+      </section>`;
+  }).join("");
+}
+
+function renderExerciseView(exId) {
+  const idx = ALL_EXERCISES.findIndex((e) => e.id === exId);
+  const ex = ALL_EXERCISES[idx];
+  const prev = idx > 0 ? ALL_EXERCISES[idx - 1] : null;
+  const next = idx < ALL_EXERCISES.length - 1 ? ALL_EXERCISES[idx + 1] : null;
+
+  return `
+    <div class="exercise-nav-bar">
+      <button type="button" class="btn btn-secondary btn-sm" id="back-to-menu-btn">← Meniu principal</button>
+      <div class="exercise-nav-breadcrumb">
+        ${ex ? `${ex.groupTitle} · <strong>${ex.unit} ${ex.code}</strong> (${ex.page})` : ""}
+      </div>
+      <div class="exercise-nav-arrows">
+        <button type="button" class="btn btn-secondary btn-sm" data-open-ex="${prev ? prev.id : ""}" ${prev ? "" : "disabled"}>← Anterior</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-ex="${next ? next.id : ""}" ${next ? "" : "disabled"}>Următorul →</button>
+      </div>
+    </div>
+    ${renderSingleCard(exId)}
+  `;
 }
 
 function renderApp() {
   const root = document.getElementById("app-root");
-  root.innerHTML = renderVocab3c() + renderGrammar5() + renderVocab3B();
-  applyTabVisibility();
+  if (currentView === "menu") {
+    root.innerHTML = renderMainMenu();
+  } else {
+    root.innerHTML = renderExerciseView(currentView);
+  }
   updateScoresAndBanks();
 }
 
@@ -1720,6 +2379,11 @@ function initEvents() {
       const idx = Number(e.target.dataset.openText);
       state.open5d[idx].text = e.target.value;
       saveState();
+    } else if (e.target.matches("input[data-open-4c]")) {
+      const idx = Number(e.target.dataset.open4c);
+      if (!Array.isArray(state.open4c)) state.open4c = Array.from({ length: 8 }, () => "");
+      state.open4c[idx] = e.target.value;
+      saveState();
     }
   });
 
@@ -1733,6 +2397,44 @@ function initEvents() {
 
   // Click delegation
   root.addEventListener("click", (e) => {
+    const openExBtn = e.target.closest("button[data-open-ex]");
+    if (openExBtn && openExBtn.dataset.openEx && !openExBtn.disabled) {
+      currentView = openExBtn.dataset.openEx;
+      lastFocusedInput = null;
+      renderApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (e.target.closest("#back-to-menu-btn")) {
+      currentView = "menu";
+      lastFocusedInput = null;
+      renderApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    const stressBtn = e.target.closest("button[data-stress-key]");
+    if (stressBtn && !stressBtn.disabled) {
+      const sKey = stressBtn.dataset.stressKey;
+      state.stress[sKey] = Number(stressBtn.dataset.sylIdx);
+      delete state.checked.pron2a;
+      saveState();
+      renderApp();
+      return;
+    }
+
+    const choiceBtn = e.target.closest("button[data-choice-key]");
+    if (choiceBtn && !choiceBtn.disabled) {
+      const cKey = choiceBtn.dataset.choiceKey;
+      const sec = choiceBtn.dataset.section;
+      state.choices[cKey] = choiceBtn.dataset.choiceVal;
+      if (sec) delete state.checked[sec];
+      saveState();
+      renderApp();
+      return;
+    }
+
     const hintBtn = e.target.closest("button[data-hint-toggle]");
     if (hintBtn) {
       const key = hintBtn.dataset.hintToggle;
@@ -1839,17 +2541,31 @@ function initEvents() {
       navigator.clipboard?.writeText(lines.join("\n\n")).then(() => {
         showToast("Copied your 6 answers to clipboard!");
       });
+      return;
+    }
+
+    // Copy 4c answers
+    if (e.target.id === "copy-4c-btn") {
+      const lines = DATA.grammar4c.items.map((item, i) => {
+        const ans = (state.open4c && state.open4c[i] ? state.open4c[i].trim() : "") || "(no answer yet)";
+        return `${item.num}. ${item.prompt} ${ans}`;
+      });
+      navigator.clipboard?.writeText(lines.join("\n")).then(() => {
+        showToast("Copied your 8 sentences to clipboard!");
+      });
     }
   });
 
-  // Tabs
-  document.getElementById("section-tabs").addEventListener("click", (e) => {
-    const tab = e.target.closest(".tab");
-    if (!tab) return;
-    activeTab = tab.dataset.tab;
-    applyTabVisibility();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
+  // Brand click -> return to Main Menu
+  const brandBtn = document.getElementById("brand-home-btn");
+  if (brandBtn) {
+    brandBtn.addEventListener("click", () => {
+      currentView = "menu";
+      lastFocusedInput = null;
+      renderApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 
   // Theme toggle
   document.getElementById("theme-toggle").addEventListener("click", () => {
@@ -1937,11 +2653,11 @@ function initEvents() {
 
   // Footer global Check All / Reset All
   document.getElementById("check-all-btn").addEventListener("click", () => {
-    ["vocab3c", "grammar5a", "grammar5b", "grammar5c", "vocab1a", "vocab1b", "vocab1c"].forEach((s) => {
+    GRADED_SECTIONS.forEach((s) => {
       state.checked[s] = true;
     });
     saveState();
-    updateScoresAndBanks();
+    renderApp();
     showToast("All exercises checked!");
   });
 
