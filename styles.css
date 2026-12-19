@@ -561,6 +561,56 @@ body {
   display: none !important;
 }
 
+/* Hint Button & Box */
+.hint-btn {
+  flex-shrink: 0;
+  align-self: flex-start;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.hint-btn:hover,
+.hint-btn.active {
+  border-color: var(--accent-orange);
+  color: var(--accent-orange);
+  background: color-mix(in srgb, var(--accent-orange) 10%, var(--input-bg));
+}
+
+.hint-box {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent-orange) 10%, var(--input-bg));
+  border-left: 3px solid var(--accent-orange);
+}
+
+.hint-box code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  background: color-mix(in srgb, var(--accent-blue) 14%, transparent);
+  color: var(--accent-blue);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.pair-header-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -4px;
+}
+
 /* 5a Word Order */
 .order-item {
   flex-direction: column;
@@ -888,6 +938,8 @@ body {
   .word-bank,
   .scramble-bank,
   .clear-order-btn,
+  .hint-btn,
+  .hint-box,
   .app-footer,
   .toast {
     display: none !important;

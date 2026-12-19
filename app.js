@@ -6,6 +6,84 @@
 
 const STORAGE_KEY = "ef4_adv_wb_p19_21_v1";
 
+const HINTS = {
+  // 3c — Phrases with get (particles)
+  "3c_2": "Phrasal verb meaning <em>travel from place to place</em> (e.g. around a town or island).",
+  "3c_3": "<code>get ___ with sth</code> = escape punishment or avoid getting caught for doing something wrong.",
+  "3c_4": "<code>get ___ with sth</code> = fail to make enough progress and fall late on a schedule.",
+  "3c_5": "<code>get ___ of doing sth</code> = avoid a duty or obligation, often by making an excuse.",
+  "3c_6": "<code>get sb ___</code> = make someone feel depressed, sad, or discouraged.",
+  "3c_7": "<code>get ___ sb/sth</code> = recover emotionally from a breakup, illness, or disappointment.",
+  "3c_8": "<code>get ___ to sb</code> = succeed in making someone understand what you are saying.",
+  "3c_9": "<code>get ___ (on sth)</code> = manage to live or survive financially with a limited income.",
+  "3c_10": "<code>get ___ to sb</code> = reply or return someone's call/message later.",
+  "3c_11": "<code>get ___ with sb</code> = start a romantic relationship with someone.",
+  "3c_12": "<code>get ___ sth</code> = succeed in entering a profession, university, or field of work.",
+
+  // 5a — Word order with get
+  "5a_2": "Causative structure: <code>We're + getting + [object] + [past participle] + [time]</code>.",
+  "5a_3": "Structure: <code>Ben + was lucky + [clause with passive get: didn't get + past participle] + [place]</code>.",
+  "5a_4": "Future plan + causative: <code>I'm + going to + get + [object] + [past participle] + [time]</code>.",
+  "5a_5": "Polite request + persuade structure: <code>Could + you + get + [person] + to + [infinitive]</code>?",
+  "5a_6": "Structure: <code>I + love it + when + [subject] + start + getting + [comparative]</code>.",
+  "5a_7": "Structure: <code>We + need to + get + [person] + to + [verb phrase]</code>.",
+  "5a_8": "Passive <em>get</em> for an unfortunate event: <code>My + [noun] + got + [past participle] + [prepositional phrase]</code>.",
+
+  // 5b — Conversations with get
+  "5b_2": "Use <code>get + [person] + to + infinitive</code> (meaning persuade/ask someone to do something).",
+  "5b_3": "Remember: <code>get used to</code> is followed by <code>-ing</code> (gerund), not the bare infinitive.",
+  "5b_4": "<em>It's</em> here = <em>It has</em>. Use Present Perfect (<code>got</code> or <code>been getting</code>) + comparative for a gradual change.",
+  "5b_5": "Causative <em>get</em> in Present Continuous for a planned arrangement: <code>We're getting + [object] + [past participle]</code>.",
+  "5b_6": "Use <code>get + [person] + to + infinitive</code> (meaning manage to persuade them).",
+  "5b_7": "Informal passive with modal <em>might</em>: <code>might + get + [past participle]</code>.",
+  "5b_8": "Suggestion with <em>could</em>: <code>could + get + [person] + to + infinitive</code>.",
+  "5b_9": "Informal passive in Past Simple (<em>in the last match</em>): <code>got + [past participle]</code>.",
+  "5b_10": "Ongoing change right now: Present Continuous <code>it's + getting + [comparative]</code>.",
+
+  // 5c — Questions with get
+  "5c_2": "Past Simple (<em>When was the last time...</em>) + causative <code>get + [object] + serviced</code>.",
+  "5c_3": "After <em>take you to</em>, use bare infinitive <code>get</code> + the adjective for preparing yourself to go out.",
+  "5c_4": "Present Simple question (<em>normally</em>): auxiliary <code>do</code> + <code>get + to + infinitive</code> (from the list).",
+  "5c_5": "Life experience question (<em>ever</em>): Present Perfect <code>Have you ever + [past participle of get] + [word from list]</code>.",
+  "5c_6": "Present Simple habit (<em>usually</em>): auxiliary <code>do</code> + phrase with <em>get</em> meaning <em>throw away / dispose of</em>.",
+  "5c_7": "3rd person singular (<em>anyone... who</em>) in Present Simple + idiom with <em>get</em> meaning <em>annoys you</em>.",
+  "5c_8": "Present Simple habit (<em>usually</em>): auxiliary <code>do</code> + phrasal verb meaning <em>travel from place to place</em>.",
+  "5c_9": "After <em>don't</em>, use bare infinitive <code>get</code> + phrase meaning <em>understand something funny</em>.",
+  "5c_10": "Present Simple with <em>it</em>: auxiliary <code>does</code> + <code>get</code> + adjective for nightfall.",
+
+  // 1a — 3B Conflict and warfare (word bank)
+  "1a_2": "People who are forced to flee their country because of war, violence, or persecution.",
+  "1a_3": "Ordinary people who are not members of the armed forces or police.",
+  "1a_4": "A senior officer in charge of a military organization or unit (singular).",
+  "1a_5": "Collocation: <code>the armed ___</code> = a country's military (army, navy, and air force).",
+  "1a_6": "Plural noun used for large groups of soldiers deployed in an area.",
+  "1a_7": "People who are killed or injured in a war, battle, or accident.",
+  "1a_8": "People who remain alive after an accident, disaster, or attack.",
+  "1a_9": "Shooters who fire at targets from a hidden position at long range.",
+  "1a_10": "A country (singular) that has agreed to support and help another country in a war.",
+
+  // 1b — 3B Conflict and warfare (letter clues)
+  "1b_2": "Noun (5 letters): a military operation where an army surrounds a castle or city to cut off supplies.",
+  "1b_3": "Verb (9 letters): to remove a leader or government from power by force.",
+  "1b_4": "Noun (9 letters): a temporary agreement to stop fighting so peace talks or medical aid can happen.",
+  "1b_5": "Verb (5 letters): to fire heavy explosive artillery at a city or area.",
+  "1b_6": "Noun (6 letters): a formal written agreement between countries to end a war or guarantee peace.",
+  "1b_7": "Two capitalized words (5 + 3 letters): a war fought between groups of citizens within the same country.",
+  "1b_8": "Verb (4 letters): to steal goods from shops or buildings during a war, riot, or disaster.",
+  "1b_9": "Noun (10 letters): a sudden, complete overthrow of a political system (like France in 1789).",
+  "1b_10": "Verb (7 letters): to put someone to death as a legal or political punishment.",
+  "1b_11": "Noun (4 letters, from French): a sudden, illegal seizure of government power, often by the military.",
+
+  // 1c — 3B Conflict and warfare (verbs & metaphorical sense)
+  "1c_2": "Verb meaning <em>beat / overcome</em>. (a) is active Past Simple (a code beating people = metaphorical), (b) is passive Past Simple (<em>by William...</em>).",
+  "1c_3": "Verb meaning <em>give up / hand over</em>. Both follow <em>forced to</em> (infinitive). Which one is literal warfare vs. handing over belongings?",
+  "1c_4": "Verb meaning <em>take prisoner</em> (literal) or <em>attract attention</em> (metaphorical). Watch the tenses: <em>Lately</em> → Present Perfect; <em>yesterday</em> → Past Simple.",
+  "1c_5": "Phrasal verb meaning <em>start suddenly</em> (wars, fires, arguments). Both are Past Simple. Which one is NOT a literal war?",
+  "1c_6": "Verb meaning <em>set free</em> (literal) or <em>make information public</em> (metaphorical). (a) passive Past Simple; (b) Present Perfect with <em>just</em>.",
+  "1c_7": "Phrasal verb meaning <em>destroy with explosives</em> (literal) or <em>suddenly become a big scandal/argument</em> (metaphorical). Note <em>recently</em> in (b).",
+  "1c_8": "Verb meaning <em>officially announce</em> (state of emergency = literal political/war term) vs. <em>state firmly in personal life</em> (metaphorical)."
+};
+
 const DATA = {
   vocab3c: {
     id: "vocab3c",
@@ -684,6 +762,19 @@ function loadState() {
 let state = loadState();
 let lastFocusedInput = null;
 let activeTab = "all";
+const openHints = new Set();
+
+function renderHintBtn(key) {
+  if (!HINTS[key]) return "";
+  const isOpen = openHints.has(key);
+  return `<button type="button" class="hint-btn ${isOpen ? "active" : ""}" data-hint-toggle="${key}" title="Show/hide hint">💡 Hint</button>`;
+}
+
+function renderHintBox(key) {
+  if (!HINTS[key]) return "";
+  const isOpen = openHints.has(key);
+  return `<div class="hint-box" id="hintbox-${key}" ${isOpen ? "" : "hidden"}>💡 ${HINTS[key]}</div>`;
+}
 
 function saveState() {
   try {
@@ -790,7 +881,9 @@ function renderVocab3c() {
           <span class="item-num">${item.num}</span>
           <div class="item-body">
             ${item.before}<input type="text" class="blank-input sm" data-id="${id}" data-section="vocab3c" value="${val}" autocomplete="off" spellcheck="false" /><span class="correction-hint" id="hint-${id}" hidden></span>${item.after}
+            ${renderHintBox(id)}
           </div>
+          ${renderHintBtn(id)}
         </div>`;
     })
     .join("");
@@ -855,7 +948,8 @@ function renderGrammar5() {
         <div class="item-row order-item" id="row-${key}">
           <div class="order-top">
             <span class="item-num">${item.num}</span>
-            <div class="scramble-bank">${bankHtml}</div>
+            <div class="scramble-bank" style="flex:1;">${bankHtml}</div>
+            ${renderHintBtn(key)}
           </div>
           <div class="order-sentence-line">
             <span class="order-prefix">${item.prefix}</span>
@@ -864,6 +958,7 @@ function renderGrammar5() {
             <button type="button" class="btn btn-ghost clear-order-btn" data-order-clear="${key}">Clear</button>
           </div>
           <span class="correction-hint" id="hint-${key}" hidden></span>
+          ${renderHintBox(key)}
         </div>`;
     })
     .join("");
@@ -893,7 +988,9 @@ function renderGrammar5() {
               <span class="speaker b">B</span>
               <span>${item.bBefore}<input type="text" class="blank-input lg" data-id="${id}" data-section="grammar5b" value="${val}" autocomplete="off" spellcheck="false" /><span class="correction-hint" id="hint-${id}" hidden></span>${item.bAfter} <span class="prompt-cue">${item.cue}</span></span>
             </div>
+            ${renderHintBox(id)}
           </div>
+          ${renderHintBtn(id)}
         </div>`;
     })
     .join("");
@@ -903,10 +1000,15 @@ function renderGrammar5() {
   const rows5c = sec5c.items
     .map((item) => {
       const cls = item.example ? "item-row example-row" : "item-row";
+      const key = `5c_${item.num}`;
       return `
-        <div class="${cls}" id="row-5c_${item.num}">
+        <div class="${cls}" id="row-${key}">
           <span class="item-num">${item.num}</span>
-          <div class="item-body">${renderInlineParts(item.parts, "grammar5c")}</div>
+          <div class="item-body">
+            ${renderInlineParts(item.parts, "grammar5c")}
+            ${item.example ? "" : renderHintBox(key)}
+          </div>
+          ${item.example ? "" : renderHintBtn(key)}
         </div>`;
     })
     .join("");
@@ -992,7 +1094,9 @@ function renderVocab3B() {
           <span class="item-num">${item.num}</span>
           <div class="item-body">
             ${item.before}<input type="text" class="blank-input md" data-id="${id}" data-section="vocab1a" value="${val}" autocomplete="off" spellcheck="false" /><span class="correction-hint" id="hint-${id}" hidden></span>${item.after}
+            ${renderHintBox(id)}
           </div>
+          ${renderHintBtn(id)}
         </div>`;
     })
     .join("");
@@ -1015,7 +1119,9 @@ function renderVocab3B() {
           <span class="item-num">${item.num}</span>
           <div class="item-body">
             ${item.before}<span class="letter-pattern">${item.pattern}</span><input type="text" class="blank-input md" data-id="${id}" data-section="vocab1b" value="${val}" autocomplete="off" spellcheck="false" /><span class="correction-hint" id="hint-${id}" hidden></span>${item.after}
+            ${renderHintBox(id)}
           </div>
+          ${renderHintBtn(id)}
         </div>`;
     })
     .join("");
@@ -1034,6 +1140,7 @@ function renderVocab3B() {
             <span class="item-num">${item.num}</span>
             <button type="button" class="${aBtnCls}" data-meta="${key}" data-choice="a" ${item.example ? "disabled" : ""} title="Click to circle as metaphorical">a</button>
             <div class="item-body">${renderInlineParts(item.a, "vocab1c")}</div>
+            ${item.example ? "" : renderHintBtn(key)}
           </div>
           <div class="pair-sub">
             <span class="item-num"></span>
@@ -1041,6 +1148,7 @@ function renderVocab3B() {
             <div class="item-body">${renderInlineParts(item.b, "vocab1c")}</div>
           </div>
           <span class="correction-hint" id="hint-meta-${key}" hidden></span>
+          ${item.example ? "" : renderHintBox(key)}
         </div>`;
     })
     .join("");
@@ -1425,6 +1533,22 @@ function initEvents() {
 
   // Click delegation
   root.addEventListener("click", (e) => {
+    const hintBtn = e.target.closest("button[data-hint-toggle]");
+    if (hintBtn) {
+      const key = hintBtn.dataset.hintToggle;
+      const box = document.getElementById(`hintbox-${key}`);
+      if (openHints.has(key)) {
+        openHints.delete(key);
+        hintBtn.classList.remove("active");
+        if (box) box.hidden = true;
+      } else {
+        openHints.add(key);
+        hintBtn.classList.add("active");
+        if (box) box.hidden = false;
+      }
+      return;
+    }
+
     const actionBtn = e.target.closest("button[data-action]");
     if (actionBtn) {
       const { action, section } = actionBtn.dataset;
