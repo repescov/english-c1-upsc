@@ -4,8 +4,6 @@
    3B: Vocab 1a–1c (p. 21)
    ============================================================ */
 
-const STORAGE_KEY = "ef4_adv_wb_p19_21_v1";
-
 const HINTS = {
   // 3c — Phrases with get (particles)
   "3c_2": "Phrasal verb meaning <em>travel from place to place</em> (e.g. around a town or island).",
@@ -739,27 +737,28 @@ const DATA = {
   }
 };
 
-/* ============================================================
-   State Management
-   ============================================================ */
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch (e) {
-    // ignore storage errors
-  }
+const THEME_KEY = "ef4_adv_wb_theme";
+const GUEST_DISMISSED_KEY = "ef4_adv_wb_guest_seen";
+
+function createEmptyProgress() {
   return {
     inputs: {},
     order: {},       // { "5a_2": [idx, idx, ...] }
     meta: {},        // { "1c_2": "a" | "b" }
     open5d: Array.from({ length: 6 }, (_, i) => ({ q: i + 1, text: "" })),
-    checked: {},     // { sectionId: true }
-    theme: "dark"
+    checked: {}      // { sectionId: true }
   };
 }
 
-let state = loadState();
+function loadTheme() {
+  try {
+    return localStorage.getItem(THEME_KEY) || "dark";
+  } catch (e) {
+    return "dark";
+  }
+}
+
+let state = { ...createEmptyProgress(), theme: loadTheme() };
 let lastFocusedInput = null;
 let activeTab = "all";
 const openHints = new Set();
@@ -776,12 +775,213 @@ function renderHintBox(key) {
   return `<div class="hint-box" id="hintbox-${key}" ${isOpen ? "" : "hidden"}>💡 ${HINTS[key]}</div>`;
 }
 
-function saveState() {
+// Supabase Auth & Cloud Sync state
+let sbClient = null;
+let currentUser = null;
+let authMode = "signin";
+let syncTimer = null;
+
+function setSyncPill(mode, text) {
+  const pill = document.getElementById("sync-status-pill");
+  if (!pill) return;
+  pill.className = `sync-pill ${mode}`;
+  pill.textContent = text;
+}
+
+function updateAuthUI() {
+  const openBtn = document.getElementById("open-auth-btn");
+  const signOutBtn = document.getElementById("sign-out-btn");
+  const guestBanner = document.getElementById("guest-banner");
+  const footerText = document.getElementById("footer-status-text");
+
+  if (currentUser) {
+    const label =
+      currentUser.user_metadata?.full_name ||
+      (currentUser.email ? currentUser.email.split("@")[0] : "Student");
+    setSyncPill("saved", `☁️ ${label}`);
+    if (openBtn) openBtn.hidden = true;
+    if (signOutBtn) signOutBtn.hidden = false;
+    if (guestBanner) guestBanner.hidden = true;
+    if (footerText) {
+      footerText.textContent = `Signed in as ${currentUser.email} — all answers are saved automatically in the cloud.`;
+    }
+  } else {
+    setSyncPill("guest", "👤 Guest (unsaved)");
+    if (openBtn) openBtn.hidden = false;
+    if (signOutBtn) signOutBtn.hidden = true;
+    if (guestBanner) guestBanner.hidden = false;
+    if (footerText) {
+      footerText.textContent =
+        "Guest mode: answers are not saved. Sign in to save your homework across devices.";
+    }
+  }
+}
+
+function saveTheme() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    localStorage.setItem(THEME_KEY, state.theme || "dark");
   } catch (e) {
     // ignore
   }
+}
+
+function saveState() {
+  // Guest mode: never persist answers (only in-memory during current session)
+  if (!currentUser || !sbClient) return;
+
+  setSyncPill("saving", "⏳ Saving...");
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(async () => {
+    try {
+      const payload = {
+        inputs: state.inputs,
+        order: state.order,
+        meta: state.meta,
+        open5d: state.open5d,
+        checked: state.checked
+      };
+      const { error } = await sbClient.from("homework_progress").upsert(
+        {
+          user_id: currentUser.id,
+          display_name: currentUser.user_metadata?.full_name || null,
+          email: currentUser.email || null,
+          progress: payload,
+          updated_at: new Date().toISOString()
+        },
+        { onConflict: "user_id" }
+      );
+      if (error) throw error;
+      const label =
+        currentUser.user_metadata?.full_name ||
+        (currentUser.email ? currentUser.email.split("@")[0] : "Student");
+      setSyncPill("saved", `☁️ ${label} · Saved`);
+    } catch (err) {
+      console.error("Cloud save error:", err);
+      setSyncPill("guest", "⚠️ Sync error");
+    }
+  }, 650);
+}
+
+async function loadCloudProgress(user) {
+  if (!sbClient || !user) return;
+  setSyncPill("saving", "⏳ Loading...");
+  try {
+    const { data, error } = await sbClient
+      .from("homework_progress")
+      .select("progress")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    const empty = createEmptyProgress();
+    const saved = data && data.progress ? data.progress : {};
+    state = {
+      inputs: saved.inputs || empty.inputs,
+      order: saved.order || empty.order,
+      meta: saved.meta || empty.meta,
+      open5d: Array.isArray(saved.open5d) && saved.open5d.length === 6 ? saved.open5d : empty.open5d,
+      checked: saved.checked || empty.checked,
+      theme: state.theme
+    };
+    renderApp();
+    updateAuthUI();
+  } catch (err) {
+    console.error("Cloud load error:", err);
+    showToast("Could not load saved answers from database.");
+    updateAuthUI();
+  }
+}
+
+function openAuthModal(mode = "signin") {
+  authMode = mode;
+  const modal = document.getElementById("auth-modal");
+  const nameField = document.getElementById("name-field");
+  const submitBtn = document.getElementById("auth-submit-btn");
+  const errEl = document.getElementById("auth-error");
+  const infoEl = document.getElementById("auth-info");
+  const pwInput = document.getElementById("auth-password");
+
+  document.querySelectorAll(".auth-tab").forEach((t) => {
+    t.classList.toggle("active", t.dataset.authMode === mode);
+  });
+  if (nameField) nameField.hidden = mode !== "signup";
+  if (submitBtn) submitBtn.textContent = mode === "signup" ? "Create Account" : "Sign In";
+  if (pwInput) pwInput.setAttribute("autocomplete", mode === "signup" ? "new-password" : "current-password");
+  if (errEl) errEl.hidden = true;
+  if (infoEl) infoEl.hidden = true;
+  if (modal) modal.hidden = false;
+}
+
+function closeAuthModal() {
+  const modal = document.getElementById("auth-modal");
+  if (modal) modal.hidden = true;
+  try {
+    sessionStorage.setItem(GUEST_DISMISSED_KEY, "1");
+  } catch (e) {
+    // ignore
+  }
+}
+
+async function initSupabase() {
+  let cfg = (window.SUPABASE_CONFIG && window.SUPABASE_CONFIG.url && window.SUPABASE_CONFIG.anonKey)
+    ? window.SUPABASE_CONFIG
+    : null;
+
+  if (!cfg) {
+    try {
+      const res = await fetch("/api/config");
+      if (res.ok) {
+        const json = await res.json();
+        if (json.url && json.anonKey) cfg = json;
+      }
+    } catch (e) {
+      // local file preview without /api/config
+    }
+  }
+
+  if (!cfg || !window.supabase) {
+    updateAuthUI();
+    return;
+  }
+
+  sbClient = window.supabase.createClient(cfg.url, cfg.anonKey);
+
+  const { data: sessionData } = await sbClient.auth.getSession();
+  if (sessionData?.session?.user) {
+    currentUser = sessionData.session.user;
+    updateAuthUI();
+    await loadCloudProgress(currentUser);
+  } else {
+    currentUser = null;
+    updateAuthUI();
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(GUEST_DISMISSED_KEY) === "1";
+    } catch (e) {
+      // ignore
+    }
+    if (!seen) openAuthModal("signin");
+  }
+
+  sbClient.auth.onAuthStateChange(async (event, session) => {
+    if (event === "SIGNED_IN" && session?.user) {
+      const isNewUser = !currentUser || currentUser.id !== session.user.id;
+      currentUser = session.user;
+      closeAuthModal();
+      updateAuthUI();
+      if (isNewUser) {
+        await loadCloudProgress(currentUser);
+        showToast(`Signed in as ${currentUser.email}`);
+      }
+    } else if (event === "SIGNED_OUT") {
+      currentUser = null;
+      state = { ...createEmptyProgress(), theme: state.theme };
+      renderApp();
+      updateAuthUI();
+      showToast("Signed out. Switched to Guest mode.");
+    }
+  });
 }
 
 function normalize(str) {
@@ -1654,8 +1854,79 @@ function initEvents() {
   // Theme toggle
   document.getElementById("theme-toggle").addEventListener("click", () => {
     state.theme = state.theme === "dark" ? "light" : "dark";
-    saveState();
+    saveTheme();
     applyTheme();
+  });
+
+  // Auth modal & controls
+  document.getElementById("open-auth-btn").addEventListener("click", () => openAuthModal("signin"));
+  document.getElementById("banner-signin-btn").addEventListener("click", () => openAuthModal("signin"));
+  document.getElementById("close-auth-btn").addEventListener("click", closeAuthModal);
+  document.getElementById("continue-guest-btn").addEventListener("click", () => {
+    closeAuthModal();
+    showToast("Guest mode active — answers won't be saved.");
+  });
+
+  document.getElementById("auth-modal").addEventListener("click", (e) => {
+    if (e.target.id === "auth-modal") closeAuthModal();
+  });
+
+  document.querySelectorAll(".auth-tab").forEach((tab) => {
+    tab.addEventListener("click", () => openAuthModal(tab.dataset.authMode));
+  });
+
+  document.getElementById("sign-out-btn").addEventListener("click", async () => {
+    if (!sbClient) return;
+    await sbClient.auth.signOut();
+  });
+
+  document.getElementById("auth-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const errEl = document.getElementById("auth-error");
+    const infoEl = document.getElementById("auth-info");
+    const submitBtn = document.getElementById("auth-submit-btn");
+    errEl.hidden = true;
+    infoEl.hidden = true;
+
+    if (!sbClient) {
+      errEl.textContent = "Database not configured yet. Connect Supabase in Vercel Environment Variables first.";
+      errEl.hidden = false;
+      return;
+    }
+
+    const email = document.getElementById("auth-email").value.trim();
+    const password = document.getElementById("auth-password").value;
+    const fullName = document.getElementById("auth-name").value.trim();
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = authMode === "signup" ? "Creating..." : "Signing in...";
+
+    try {
+      if (authMode === "signup") {
+        const { data, error } = await sbClient.auth.signUp({
+          email,
+          password,
+          options: { data: { full_name: fullName } }
+        });
+        if (error) throw error;
+        if (data?.session) {
+          closeAuthModal();
+          showToast("Account created & signed in!");
+        } else {
+          infoEl.textContent = "Account created! Please check your email to confirm, then sign in.";
+          infoEl.hidden = false;
+        }
+      } else {
+        const { error } = await sbClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+      }
+    } catch (err) {
+      errEl.textContent = err.message || "Authentication failed.";
+      errEl.hidden = false;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = authMode === "signup" ? "Create Account" : "Sign In";
+    }
   });
 
   // Print
@@ -1674,14 +1945,7 @@ function initEvents() {
   document.getElementById("reset-all-btn").addEventListener("click", () => {
     if (!confirm("Reset all your answers across every exercise?")) return;
     const theme = state.theme;
-    state = {
-      inputs: {},
-      order: {},
-      meta: {},
-      open5d: Array.from({ length: 6 }, (_, i) => ({ q: i + 1, text: "" })),
-      checked: {},
-      theme
-    };
+    state = { ...createEmptyProgress(), theme };
     saveState();
     renderApp();
     showToast("All progress reset.");
@@ -1691,3 +1955,5 @@ function initEvents() {
 applyTheme();
 initEvents();
 renderApp();
+updateAuthUI();
+initSupabase();
