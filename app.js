@@ -1252,6 +1252,7 @@ function renderCardHeader(sectionId, letter, title, subtitle, is3B = false) {
       <div class="exercise-actions">
         <span class="ex-score" id="score-${sectionId}">0 / 0</span>
         <button type="button" class="btn btn-primary btn-sm" data-action="check" data-section="${sectionId}">Check</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="reset-wrong-${sectionId}" data-action="reset-wrong" data-section="${sectionId}" hidden>Reset Wrong</button>
         <button type="button" class="btn btn-secondary btn-sm" data-action="show" data-section="${sectionId}">Show Answers</button>
         <button type="button" class="btn btn-ghost btn-sm" data-action="reset" data-section="${sectionId}">Reset</button>
       </div>
@@ -2069,6 +2070,10 @@ function evaluateSection(sectionId, showVisual = true) {
     badge.textContent = `${correct} / ${total}`;
     badge.classList.toggle("perfect", total > 0 && correct === total);
   }
+  const resetWrongBtn = document.getElementById(`reset-wrong-${sectionId}`);
+  if (resetWrongBtn) {
+    resetWrongBtn.hidden = !(showVisual && correct < total);
+  }
   return { filled, correct, total };
 }
 
@@ -2213,6 +2218,103 @@ function resetSection(sectionId) {
   saveState();
   renderApp();
   showToast("Section cleared.");
+}
+
+function resetWrongForSection(sectionId) {
+  let cleared = 0;
+
+  if (sectionId === "vocab3c" || sectionId === "grammar5b" || sectionId === "vocab1a" || sectionId === "vocab1b" || sectionId === "grammar4b") {
+    const prefixMap = { vocab3c: "3c", grammar5b: "5b", vocab1a: "1a", vocab1b: "1b", grammar4b: "4b" };
+    const pref = prefixMap[sectionId];
+    DATA[sectionId].items.forEach((item) => {
+      if (item.example) return;
+      const id = `${pref}_${item.num}`;
+      if (!isMatch(state.inputs[id] || "", item.answers)) {
+        if ((state.inputs[id] || "").trim()) cleared++;
+        delete state.inputs[id];
+      }
+    });
+  } else if (sectionId === "grammar5a") {
+    DATA.grammar5a.items.forEach((item) => {
+      if (item.example) return;
+      const key = `5a_${item.num}`;
+      const indices = state.order[key] || [];
+      const built = indices.map((i) => item.words[i]).join(" ");
+      if (!isMatch(built, item.answers)) {
+        if (indices.length > 0) cleared++;
+        delete state.order[key];
+      }
+    });
+  } else if (sectionId === "grammar5c") {
+    DATA.grammar5c.items.forEach((item) => {
+      if (item.example) return;
+      item.parts.forEach((p) => {
+        if (typeof p === "object" && p.id && !isMatch(state.inputs[p.id] || "", p.answers)) {
+          if ((state.inputs[p.id] || "").trim()) cleared++;
+          delete state.inputs[p.id];
+        }
+      });
+    });
+  } else if (sectionId === "vocab1c") {
+    DATA.vocab1c.items.forEach((item) => {
+      if (item.example) return;
+      const key = `1c_${item.num}`;
+      [...item.a, ...item.b].forEach((p) => {
+        if (typeof p === "object" && p.id && !isMatch(state.inputs[p.id] || "", p.answers)) {
+          if ((state.inputs[p.id] || "").trim()) cleared++;
+          delete state.inputs[p.id];
+        }
+      });
+      if ((state.meta[key] || "") !== item.metaAnswer) {
+        if (state.meta[key]) cleared++;
+        delete state.meta[key];
+      }
+    });
+  } else if (sectionId === "pron2a") {
+    DATA.pron2a.items.forEach((item) => {
+      if (item.example) return;
+      const key = `2a_${item.num}`;
+      if ((state.choices[key] || "") !== item.sd) {
+        if (state.choices[key] || state.stress[`${key}_1`] !== undefined || state.stress[`${key}_2`] !== undefined) cleared++;
+        delete state.choices[key];
+        delete state.stress[`${key}_1`];
+        delete state.stress[`${key}_2`];
+      }
+    });
+  } else if (sectionId === "lic3") {
+    DATA.lic3.items.forEach((item) => {
+      if (item.example) return;
+      const key = `3_${item.num}`;
+      [...item.a, ...item.b].forEach((p) => {
+        if (typeof p === "object" && p.id && !isMatch(state.inputs[p.id] || "", p.answers)) {
+          if ((state.inputs[p.id] || "").trim()) cleared++;
+          delete state.inputs[p.id];
+        }
+      });
+      if ((state.choices[`${key}a_pos`] || "") !== item.posA) {
+        if (state.choices[`${key}a_pos`]) cleared++;
+        delete state.choices[`${key}a_pos`];
+      }
+      if ((state.choices[`${key}b_pos`] || "") !== item.posB) {
+        if (state.choices[`${key}b_pos`]) cleared++;
+        delete state.choices[`${key}b_pos`];
+      }
+    });
+  } else if (sectionId === "grammar4a") {
+    DATA.grammar4a.items.forEach((item) => {
+      if (item.example) return;
+      const key = `4a_${item.num}`;
+      if ((state.choices[key] || "") !== item.answer) {
+        if (state.choices[key]) cleared++;
+        delete state.choices[key];
+      }
+    });
+  }
+
+  delete state.checked[sectionId];
+  saveState();
+  renderApp();
+  showToast(cleared > 0 ? `Reset ${cleared} wrong answer(s) — try again!` : "No wrong answers to reset.");
 }
 
 function updateScoresAndBanks() {
@@ -2473,6 +2575,8 @@ function initEvents() {
         const res = evaluateSection(section, true);
         updateScoresAndBanks();
         showToast(`${res.correct} / ${res.total} correct!`);
+      } else if (action === "reset-wrong") {
+        resetWrongForSection(section);
       } else if (action === "show") {
         showAnswersForSection(section);
       } else if (action === "reset") {
