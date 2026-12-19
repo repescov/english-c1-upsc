@@ -1111,15 +1111,52 @@ body {
 }
 
 .group-header {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  color: var(--text);
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  padding: 14px 18px;
+  padding: 15px 18px;
   border-radius: var(--radius);
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent-blue) 14%, var(--card)), var(--card));
   border: 1px solid var(--border);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.group-header:hover {
+  border-color: var(--accent-blue);
+}
+
+.group-header.group-next:hover {
+  border-color: var(--accent-orange);
+}
+
+.group-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--card-soft);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  transition: transform 0.2s ease, color 0.15s ease;
+}
+
+.group-header.expanded .group-chevron {
+  transform: rotate(90deg);
+  color: var(--accent-blue);
+}
+
+.group-header.group-next.expanded .group-chevron {
+  color: var(--accent-orange);
 }
 
 .group-header.group-next {

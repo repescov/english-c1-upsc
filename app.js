@@ -965,6 +965,7 @@ let state = { ...createEmptyProgress(), theme: loadTheme() };
 let lastFocusedInput = null;
 let currentView = "menu"; // "menu" or exerciseId
 const openHints = new Set();
+const expandedGroups = new Set(); // collapsed by default
 
 function renderHintBtn(key) {
   if (!HINTS[key]) return "";
@@ -2303,18 +2304,21 @@ function renderMainMenu() {
       })
       .join("");
 
+    const isOpen = expandedGroups.has(group.id);
+
     return `
       <section class="homework-group">
-        <div class="group-header ${group.style}">
+        <button type="button" class="group-header ${group.style} ${isOpen ? "expanded" : ""}" data-toggle-group="${group.id}" aria-expanded="${isOpen}">
           <div>
             <h2>${group.title}</h2>
             <p class="subtitle">${group.subtitle}</p>
           </div>
           <div class="group-meta">
             <span class="group-progress-badge">${completedCount} / ${group.exercises.length} rezolvate</span>
+            <span class="group-chevron" aria-hidden="true">▸</span>
           </div>
-        </div>
-        <div class="menu-grid">${cardsHtml}</div>
+        </button>
+        <div class="menu-grid" ${isOpen ? "" : "hidden"}>${cardsHtml}</div>
       </section>`;
   }).join("");
 }
@@ -2397,6 +2401,15 @@ function initEvents() {
 
   // Click delegation
   root.addEventListener("click", (e) => {
+    const toggleGroupBtn = e.target.closest("button[data-toggle-group]");
+    if (toggleGroupBtn) {
+      const gid = toggleGroupBtn.dataset.toggleGroup;
+      if (expandedGroups.has(gid)) expandedGroups.delete(gid);
+      else expandedGroups.add(gid);
+      renderApp();
+      return;
+    }
+
     const openExBtn = e.target.closest("button[data-open-ex]");
     if (openExBtn && openExBtn.dataset.openEx && !openExBtn.disabled) {
       currentView = openExBtn.dataset.openEx;
