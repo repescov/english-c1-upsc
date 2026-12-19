@@ -1,0 +1,1569 @@
+/* ============================================================
+   English File Advanced (4th Ed) — Workbook Homework (pp. 19–21)
+   3A: Vocab 3c (p. 19), Grammar 5a–5d (pp. 19–20)
+   3B: Vocab 1a–1c (p. 21)
+   ============================================================ */
+
+const STORAGE_KEY = "ef4_adv_wb_p19_21_v1";
+
+const DATA = {
+  vocab3c: {
+    id: "vocab3c",
+    title: "3c · Complete the sentences with a particle.",
+    subtitle: "3A Vocabulary: phrases with get (Workbook p. 19)",
+    items: [
+      {
+        num: 1,
+        example: true,
+        before: "Stop chatting to your friends and <strong>get</strong> ",
+        exampleAns: "on",
+        after: " <strong>with</strong> your homework!"
+      },
+      {
+        num: 2,
+        before: "It's a tiny island, so you can hire bikes to <strong>get</strong> ",
+        after: ".",
+        answers: ["around", "about"]
+      },
+      {
+        num: 3,
+        before: "We <strong>got</strong> ",
+        after: " <strong>with</strong> not doing the homework because the teacher forgot to take it in!",
+        answers: ["away"]
+      },
+      {
+        num: 4,
+        before: "They've <strong>got</strong> really ",
+        after: " with the project, so they'll have to work late until they finish it.",
+        answers: ["behind"]
+      },
+      {
+        num: 5,
+        before: "Ryan is trying to <strong>get</strong> ",
+        after: " <strong>of</strong> spending the weekend with his in-laws by saying he's got too much work.",
+        answers: ["out"]
+      },
+      {
+        num: 6,
+        before: "My gran has stopped reading all the bad news in the paper because she says it <strong>gets her</strong> ",
+        after: ".",
+        answers: ["down"]
+      },
+      {
+        num: 7,
+        before: "My sister has finally <strong>got</strong> ",
+        after: " her ex-boyfriend and started socializing again.",
+        answers: ["over"]
+      },
+      {
+        num: 8,
+        before: "I've tried to explain to my girlfriend exactly how I feel, but I can't <strong>get</strong> ",
+        after: " to her.",
+        answers: ["through"]
+      },
+      {
+        num: 9,
+        before: "Luc can't <strong>get</strong> ",
+        after: " on what he earns, so he's looking for some extra work.",
+        answers: ["by"]
+      },
+      {
+        num: 10,
+        before: "I need to talk to you urgently. Can you <strong>get</strong> ",
+        after: " to me as soon as you've heard this message?",
+        answers: ["back"]
+      },
+      {
+        num: 11,
+        before: "Nicola <strong>got</strong> ",
+        after: " with David when they were on a safari in Botswana, and they got married five years later.",
+        answers: ["together"]
+      },
+      {
+        num: 12,
+        before: "Emma is studying economics in the hope of <strong>getting</strong> ",
+        after: " accountancy.",
+        answers: ["into"]
+      }
+    ]
+  },
+
+  grammar5a: {
+    id: "grammar5a",
+    title: "5a · Order the words to complete the sentences.",
+    subtitle: "3A Grammar: get (Workbook p. 19) — Click the words in order to build each sentence.",
+    items: [
+      {
+        num: 1,
+        example: true,
+        words: ["from", "got", "my", "cousin", "just", "message", "a"],
+        prefix: "I've",
+        exampleAns: "just got a message from my cousin",
+        suffix: "."
+      },
+      {
+        num: 2,
+        words: ["our", "delivered", "new", "getting", "today", "sofa"],
+        prefix: "We're",
+        suffix: ".",
+        answers: ["getting our new sofa delivered today"]
+      },
+      {
+        num: 3,
+        words: ["lucky", "hurt", "he", "in", "was", "get", "crash", "didn't", "the"],
+        prefix: "Ben",
+        suffix: ".",
+        answers: ["was lucky he didn't get hurt in the crash"]
+      },
+      {
+        num: 4,
+        words: ["eyes", "to", "tested", "going", "my", "later", "get"],
+        prefix: "I'm",
+        suffix: ".",
+        answers: ["going to get my eyes tested later"]
+      },
+      {
+        num: 5,
+        words: ["back", "get", "you", "to", "call", "Debbie", "me"],
+        prefix: "Could",
+        suffix: "?",
+        answers: ["you get Debbie to call me back"]
+      },
+      {
+        num: 6,
+        words: ["love", "the", "start", "getting", "it", "days", "longer", "when"],
+        prefix: "I",
+        suffix: ".",
+        answers: ["love it when the days start getting longer"]
+      },
+      {
+        num: 7,
+        words: ["to", "heating", "to", "get", "look", "at", "need", "someone", "our"],
+        prefix: "We",
+        suffix: ".",
+        answers: ["need to get someone to look at our heating"]
+      },
+      {
+        num: 8,
+        words: ["house", "got", "outside", "my", "car", "from", "stolen"],
+        prefix: "My",
+        suffix: ".",
+        answers: ["car got stolen from outside my house"]
+      }
+    ]
+  },
+
+  grammar5b: {
+    id: "grammar5b",
+    title: "5b · Complete the conversations with the correct form of get and the word in brackets.",
+    subtitle: "3A Grammar: get (Workbook p. 20)",
+    items: [
+      {
+        num: 1,
+        example: true,
+        a: "How did you miss the train?",
+        bBefore: "There was a massive queue for tickets when we ",
+        exampleAns: "got to the station",
+        bAfter: ".",
+        cue: "(station)"
+      },
+      {
+        num: 2,
+        a: "Will you help me put away the shopping?",
+        bBefore: "Sorry, I'm busy. Can't you ",
+        bAfter: "?",
+        cue: "(someone else / help)",
+        answers: ["get someone else to help", "get someone else to help you"]
+      },
+      {
+        num: 3,
+        a: "Why are you so tired all the time?",
+        bBefore: "I can't ",
+        bAfter: " so early.",
+        cue: "(used / get up)",
+        answers: ["get used to getting up"]
+      },
+      {
+        num: 4,
+        a: "What's public transport like where you live?",
+        bBefore: "Not bad. It's ",
+        bAfter: " in recent years.",
+        cue: "(better)",
+        answers: ["got better", "been getting better", "gotten better"]
+      },
+      {
+        num: 5,
+        a: "Why are you staying at your parents' next week?",
+        bBefore: "We're ",
+        bAfter: ".",
+        cue: "(new flooring / install)",
+        answers: ["getting new flooring installed"]
+      },
+      {
+        num: 6,
+        a: "Why are you so fed up?",
+        bBefore: "I can't ",
+        bAfter: " their dinner.",
+        cue: "(the children / eat)",
+        answers: ["get the children to eat"]
+      },
+      {
+        num: 7,
+        a: "Aren't you pleased about your promotion?",
+        bBefore: "Not really – I might ",
+        bAfter: " to London.",
+        cue: "(sent)",
+        answers: ["get sent"]
+      },
+      {
+        num: 8,
+        a: "How am I going to get to the airport?",
+        bBefore: "You could ",
+        bAfter: " you.",
+        cue: "(Jack / take)",
+        answers: ["get Jack to take"]
+      },
+      {
+        num: 9,
+        a: "Why isn't Harry on the team today?",
+        bBefore: "He ",
+        bAfter: " in the last match.",
+        cue: "(injured)",
+        answers: ["got injured"]
+      },
+      {
+        num: 10,
+        a: "Is your ankle still painful?",
+        bBefore: "Yes, it's ",
+        bAfter: ". I don't think I can go any further.",
+        cue: "(worse)",
+        answers: ["getting worse"]
+      }
+    ]
+  },
+
+  grammar5c: {
+    id: "grammar5c",
+    title: "5c · Complete the questions with the correct form of get and a word or phrase from the list.",
+    subtitle: "3A Grammar: get (Workbook p. 20)",
+    wordBank: [
+      { text: "a joke", example: false },
+      { text: "around", example: false },
+      { text: "a taxi", example: true },
+      { text: "caught", example: false },
+      { text: "dark", example: false },
+      { text: "on your nerves", example: false },
+      { text: "ready", example: false },
+      { text: "rid of", example: false },
+      { text: "to fix", example: false },
+      { text: "your car", example: false }
+    ],
+    items: [
+      {
+        num: 1,
+        example: true,
+        parts: ["How often ", { ex: "do" }, " you ", { ex: "get a taxi" }, "?"]
+      },
+      {
+        num: 2,
+        parts: [
+          "When was the last time you ",
+          { id: "5c_2_0", size: "md", answers: ["got your car"] },
+          " serviced?"
+        ]
+      },
+      {
+        num: 3,
+        parts: [
+          "How long does it take you to ",
+          { id: "5c_3_0", size: "md", answers: ["get ready"] },
+          " on special occasions?"
+        ]
+      },
+      {
+        num: 4,
+        parts: [
+          "Who ",
+          { id: "5c_4_0", size: "sm", answers: ["do"] },
+          " you normally ",
+          { id: "5c_4_1", size: "md", answers: ["get to fix"] },
+          " your computer?"
+        ]
+      },
+      {
+        num: 5,
+        parts: [
+          "",
+          { id: "5c_5_0", size: "sm", answers: ["Have", "Did"] },
+          " you ever ",
+          { id: "5c_5_1", size: "md", answers: ["got caught", "gotten caught", "get caught"] },
+          " speeding? How fast were you going?"
+        ]
+      },
+      {
+        num: 6,
+        parts: [
+          "How ",
+          { id: "5c_6_0", size: "sm", answers: ["do"] },
+          " you usually ",
+          { id: "5c_6_1", size: "md", answers: ["get rid of"] },
+          " old clothes?"
+        ]
+      },
+      {
+        num: 7,
+        parts: [
+          "Is there anyone in your family who ",
+          { id: "5c_7_0", size: "lg", answers: ["gets on your nerves"] },
+          " a bit? Who and why?"
+        ]
+      },
+      {
+        num: 8,
+        parts: [
+          "How ",
+          { id: "5c_8_0", size: "sm", answers: ["do"] },
+          " you usually ",
+          { id: "5c_8_1", size: "md", answers: ["get around"] },
+          " in your town / city?"
+        ]
+      },
+      {
+        num: 9,
+        parts: [
+          "What do you usually do if you don't ",
+          { id: "5c_9_0", size: "md", answers: ["get a joke"] },
+          " and everyone else is laughing? Why?"
+        ]
+      },
+      {
+        num: 10,
+        parts: [
+          "What time ",
+          { id: "5c_10_0", size: "sm", answers: ["does"] },
+          " it ",
+          { id: "5c_10_1", size: "md", answers: ["get dark"] },
+          " in the winter where you live?"
+        ]
+      }
+    ]
+  },
+
+  grammar5d: {
+    id: "grammar5d",
+    title: "5d · Answer six of the questions in c about you.",
+    subtitle: "3A Grammar: personal response (Workbook p. 20) — Your answers save automatically.",
+    example: "I get a taxi late at night if I've missed the last train – probably about twice a year.",
+    questionOptions: [
+      "Q1: How often do you get a taxi?",
+      "Q2: When was the last time you got your car serviced?",
+      "Q3: How long does it take you to get ready on special occasions?",
+      "Q4: Who do you normally get to fix your computer?",
+      "Q5: Have you ever got caught speeding?",
+      "Q6: How do you usually get rid of old clothes?",
+      "Q7: Is there anyone in your family who gets on your nerves a bit?",
+      "Q8: How do you usually get around in your town / city?",
+      "Q9: What do you usually do if you don't get a joke?",
+      "Q10: What time does it get dark in the winter where you live?"
+    ]
+  },
+
+  vocab1a: {
+    id: "vocab1a",
+    title: "1a · Complete the sentences with a word from the list.",
+    subtitle: "3B Vocabulary: conflict and warfare (Workbook p. 21)",
+    wordBank: [
+      { text: "ally", example: false },
+      { text: "casualties", example: false },
+      { text: "civilians", example: false },
+      { text: "commander", example: false },
+      { text: "forces", example: false },
+      { text: "refugees", example: false },
+      { text: "snipers", example: false },
+      { text: "survivors", example: false },
+      { text: "troops", example: false },
+      { text: "the wounded", example: true }
+    ],
+    items: [
+      {
+        num: 1,
+        example: true,
+        before: "Ambulances took ",
+        exampleAns: "the wounded",
+        after: " to nearby hospitals to be treated for their injuries."
+      },
+      {
+        num: 2,
+        before: "Forced to leave their homes, thousands of ",
+        after: " have crossed the border and are now living in camps in neighbouring countries.",
+        answers: ["refugees"]
+      },
+      {
+        num: 3,
+        before: "The bomb killed three ",
+        after: "; a waiter and two customers in the restaurant.",
+        answers: ["civilians"]
+      },
+      {
+        num: 4,
+        before: "The new ",
+        after: " of the air force will be meeting the President later today.",
+        answers: ["commander"]
+      },
+      {
+        num: 5,
+        before: "You have to be physically fit if you want to join the armed ",
+        after: ".",
+        answers: ["forces"]
+      },
+      {
+        num: 6,
+        before: "The government has announced the withdrawal of 10,000 ",
+        after: " in the area.",
+        answers: ["troops"]
+      },
+      {
+        num: 7,
+        before: "There were several ",
+        after: " in the fighting: we think five people were killed.",
+        answers: ["casualties"]
+      },
+      {
+        num: 8,
+        before: "There were no ",
+        after: " of the plane crash; the passengers and crew all died in the accident.",
+        answers: ["survivors"]
+      },
+      {
+        num: 9,
+        before: "Several people were shot by isolated ",
+        after: " hiding in the hills.",
+        answers: ["snipers"]
+      },
+      {
+        num: 10,
+        before: "Britain's closest ",
+        after: " during the First World War was France.",
+        answers: ["ally"]
+      }
+    ]
+  },
+
+  vocab1b: {
+    id: "vocab1b",
+    title: "1b · Complete the sentences.",
+    subtitle: "3B Vocabulary: conflict and warfare (Workbook p. 21) — Type the full word matching the letter clue.",
+    items: [
+      {
+        num: 1,
+        example: true,
+        before: "The government used force to put down the ",
+        pattern: "r e b _ _ _ _ _ _",
+        exampleAns: "rebellion",
+        after: "."
+      },
+      {
+        num: 2,
+        before: "The ",
+        pattern: "s _ _ g _",
+        after: " lasted until food ran out and the people in the castle eventually surrendered.",
+        answers: ["siege"]
+      },
+      {
+        num: 3,
+        before: "The ultimate aim of the rebels is to ",
+        pattern: "o v _ _ t _ _ _ _",
+        after: " the government.",
+        answers: ["overthrow"]
+      },
+      {
+        num: 4,
+        before: "The two armies agreed to a ",
+        pattern: "c _ _ s _ f _ _ _",
+        after: " to give medics a chance to tend to the wounded.",
+        answers: ["ceasefire"]
+      },
+      {
+        num: 5,
+        before: "The inhabitants were able to leave before the rebels began to ",
+        pattern: "s h _ _ _",
+        after: " the city.",
+        answers: ["shell"]
+      },
+      {
+        num: 6,
+        before: "The two sides signed a ",
+        pattern: "t r _ _ _ _",
+        after: " that would guarantee peace in the future.",
+        answers: ["treaty"]
+      },
+      {
+        num: 7,
+        before: "Brothers fought against brothers during the American ",
+        pattern: "C _ _ _ _  W _ _",
+        after: ", which broke out between the North and the South in 1861.",
+        answers: ["Civil War"]
+      },
+      {
+        num: 8,
+        before: "Civilians have begun to ",
+        pattern: "l _ _ _",
+        after: " shops in their search for food.",
+        answers: ["loot"]
+      },
+      {
+        num: 9,
+        before: "The ",
+        pattern: "r e v _ _ _ _ _ _ _",
+        after: " in France in 1789 changed the country from a monarchy to a republic.",
+        answers: ["revolution"]
+      },
+      {
+        num: 10,
+        before: "They planned to ",
+        pattern: "e x _ _ _ _ _",
+        after: " the old dictator for his war crimes as soon as he was deposed.",
+        answers: ["execute"]
+      },
+      {
+        num: 11,
+        before: "The army generals attempted to seize power in a ",
+        pattern: "c _ _ _",
+        after: ", but they were unsuccessful.",
+        answers: ["coup"]
+      }
+    ]
+  },
+
+  vocab1c: {
+    id: "vocab1c",
+    title: "1c · Complete each pair of sentences with the correct form of a verb from the list. Then circle the sentence where the verb is used in a metaphorical sense.",
+    subtitle: "3B Vocabulary: conflict and warfare (Workbook p. 21)",
+    wordBank: [
+      { text: "blow up", example: false },
+      { text: "break out", example: false },
+      { text: "capture", example: false },
+      { text: "declare", example: false },
+      { text: "defeat", example: false },
+      { text: "release", example: false },
+      { text: "retreat", example: true },
+      { text: "surrender", example: false }
+    ],
+    items: [
+      {
+        num: 1,
+        example: true,
+        metaAnswer: "b",
+        a: ["The army was forced to ", { ex: "retreat" }, " after suffering heavy losses."],
+        b: ["The boats couldn't land until the waves ", { ex: "retreated" }, " and the beach was uncovered."]
+      },
+      {
+        num: 2,
+        metaAnswer: "a",
+        a: [
+          "At first, the secret code ",
+          { id: "1c_2a_0", size: "md", answers: ["defeated"] },
+          " authorities, but a brilliant mathematician managed to break it."
+        ],
+        b: [
+          "King Harold of England ",
+          { id: "1c_2b_0", size: "md", answers: ["was defeated"] },
+          " by William of Normandy at the Battle of Hastings in 1066."
+        ]
+      },
+      {
+        num: 3,
+        metaAnswer: "b",
+        a: [
+          "The rebel soldiers were forced to ",
+          { id: "1c_3a_0", size: "md", answers: ["surrender"] },
+          " because they were outnumbered."
+        ],
+        b: [
+          "At the border, migrants are forced to ",
+          { id: "1c_3b_0", size: "md", answers: ["surrender"] },
+          " their possessions while they apply for permission to enter the country."
+        ]
+      },
+      {
+        num: 4,
+        metaAnswer: "a",
+        a: [
+          "Lately, the fight against climate change ",
+          { id: "1c_4a_0", size: "md", answers: ["has captured", "captured"] },
+          " the attention of the world's press."
+        ],
+        b: [
+          "Government troops ",
+          { id: "1c_4b_0", size: "md", answers: ["captured"] },
+          " over 200 rebel soldiers during yesterday's fighting."
+        ]
+      },
+      {
+        num: 5,
+        metaAnswer: "a",
+        a: [
+          "Our family get-together was a disaster – an argument ",
+          { id: "1c_5a_0", size: "md", answers: ["broke out"] },
+          " in the first five minutes."
+        ],
+        b: [
+          "The First World War ",
+          { id: "1c_5b_0", size: "md", answers: ["broke out"] },
+          " in July 1914."
+        ]
+      },
+      {
+        num: 6,
+        metaAnswer: "b",
+        a: [
+          "The prisoners ",
+          { id: "1c_6a_0", size: "md", answers: ["were released"] },
+          " once the authorities were convinced that they didn't pose a danger."
+        ],
+        b: [
+          "The government ",
+          { id: "1c_6b_0", size: "sm", answers: ["has", "have"] },
+          " just ",
+          { id: "1c_6b_1", size: "md", answers: ["released"] },
+          " the names of soldiers who are wanted for war crimes."
+        ]
+      },
+      {
+        num: 7,
+        metaAnswer: "b",
+        a: [
+          "The rebels threatened to ",
+          { id: "1c_7a_0", size: "md", answers: ["blow up"] },
+          " the plane if their demands weren't met."
+        ],
+        b: [
+          "A diplomatic row ",
+          { id: "1c_7b_0", size: "md", answers: ["has blown up", "blew up"] },
+          " recently over some comments made by the President."
+        ]
+      },
+      {
+        num: 8,
+        metaAnswer: "b",
+        a: [
+          "The government ",
+          { id: "1c_8a_0", size: "md", answers: ["declared", "has declared"] },
+          " a state of emergency and warned people not to leave their homes."
+        ],
+        b: [
+          "Her fiancé ",
+          { id: "1c_8b_0", size: "md", answers: ["declared"] },
+          " that he would marry her as soon as he returned from the war."
+        ]
+      }
+    ]
+  }
+};
+
+/* ============================================================
+   State Management
+   ============================================================ */
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {
+    // ignore storage errors
+  }
+  return {
+    inputs: {},
+    order: {},       // { "5a_2": [idx, idx, ...] }
+    meta: {},        // { "1c_2": "a" | "b" }
+    open5d: Array.from({ length: 6 }, (_, i) => ({ q: i + 1, text: "" })),
+    checked: {},     // { sectionId: true }
+    theme: "dark"
+  };
+}
+
+let state = loadState();
+let lastFocusedInput = null;
+let activeTab = "all";
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    // ignore
+  }
+}
+
+function normalize(str) {
+  return (str || "")
+    .replace(/[’‘`]/g, "'")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+function isMatch(userVal, acceptedList) {
+  const n = normalize(userVal);
+  if (!n) return false;
+  return acceptedList.some((ans) => normalize(ans) === n);
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+/* ============================================================
+   Render Helpers
+   ============================================================ */
+function renderWordBank(bank, sectionId) {
+  const chips = bank
+    .map(
+      (w) =>
+        `<button type="button" class="word-chip ${w.example ? "used" : ""}" data-bank="${sectionId}" data-word="${escapeHtml(
+          w.text
+        )}" ${w.example ? "disabled" : ""}>${escapeHtml(w.text)}</button>`
+    )
+    .join("");
+  return `<div class="word-bank" id="bank-${sectionId}">${chips}</div>`;
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderCardHeader(sectionId, letter, title, subtitle, is3B = false) {
+  return `
+    <div class="exercise-header">
+      <div>
+        <div class="exercise-title">
+          <span class="ex-letter">${letter}</span>
+          <h3>${title}</h3>
+        </div>
+        <p class="exercise-subtitle">${subtitle}</p>
+      </div>
+      <div class="exercise-actions">
+        <span class="ex-score" id="score-${sectionId}">0 / 0</span>
+        <button type="button" class="btn btn-primary btn-sm" data-action="check" data-section="${sectionId}">Check</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-action="show" data-section="${sectionId}">Show Answers</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="reset" data-section="${sectionId}">Reset</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderInlineParts(parts, sectionId) {
+  return parts
+    .map((p) => {
+      if (typeof p === "string") return p;
+      if (p.ex) return `<span class="example-answer">${escapeHtml(p.ex)}</span>`;
+      const val = escapeHtml(state.inputs[p.id] || "");
+      return `<input type="text" class="blank-input ${p.size || "md"}" data-id="${p.id}" data-section="${sectionId}" value="${val}" autocomplete="off" spellcheck="false" /><span class="correction-hint" id="hint-${p.id}" hidden></span>`;
+    })
+    .join("");
+}
+
+/* ============================================================
+   Section Renderers
+   ============================================================ */
+function renderVocab3c() {
+  const sec = DATA.vocab3c;
+  const rows = sec.items
+    .map((item) => {
+      if (item.example) {
+        return `
+          <div class="item-row example-row">
+            <span class="item-num">${item.num}</span>
+            <div class="item-body">${item.before}<span class="example-answer">${item.exampleAns}</span>${item.after}</div>
+          </div>`;
+      }
+      const id = `3c_${item.num}`;
+      const val = escapeHtml(state.inputs[id] || "");
+      return `
+        <div class="item-row" id="row-${id}">
+          <span class="item-num">${item.num}</span>
+          <div class="item-body">
+            ${item.before}<input type="text" class="blank-input sm" data-id="${id}" data-section="vocab3c" value="${val}" placeholder="particle" autocomplete="off" spellcheck="false" /><span class="correction-hint" id="hint-${id}" hidden></span>${item.after}
+          </div>
+        </div>`;
+    })
+    .join("");
+
+  return `
+    <section class="section-group" data-group="vocab-3c">
+      <div class="unit-banner">
+        <div>
+          <h2>Unit 3A · A love-hate relationship — Vocabulary</h2>
+          <p class="subtitle">Phrases with <em>get</em> (phrasal verbs &amp; particles)</p>
+        </div>
+        <span class="page-tag">WB p. 19</span>
+      </div>
+      <article class="exercise-card" id="card-vocab3c">
+        ${renderCardHeader("vocab3c", "3c", sec.title, sec.subtitle)}
+        <div class="items-list">${rows}</div>
+      </article>
+    </section>
+  `;
+}
+
+function renderGrammar5() {
+  // 5a
+  const sec5a = DATA.grammar5a;
+  const rows5a = sec5a.items
+    .map((item) => {
+      if (item.example) {
+        return `
+          <div class="item-row order-item example-row">
+            <div class="order-top">
+              <span class="item-num">${item.num}</span>
+              <span class="prompt-cue">${item.words.join(" / ")}</span>
+            </div>
+            <div class="order-sentence-line">
+              <span class="order-prefix">${item.prefix}</span>
+              <span class="example-answer">${item.exampleAns}</span>
+              <span class="order-suffix">${item.suffix}</span>
+            </div>
+          </div>`;
+      }
+      const key = `5a_${item.num}`;
+      const chosenIndices = state.order[key] || [];
+      const bankHtml = item.words
+        .map((w, idx) => {
+          const used = chosenIndices.includes(idx);
+          return `<button type="button" class="tile" data-order-add="${key}" data-idx="${idx}" ${used ? "disabled" : ""}>${escapeHtml(w)}</button>`;
+        })
+        .join("");
+
+      const placedHtml = chosenIndices.length
+        ? chosenIndices
+            .map(
+              (idx, pos) =>
+                `<button type="button" class="placed-tile" data-order-remove="${key}" data-pos="${pos}" title="Click to remove">${escapeHtml(
+                  item.words[idx]
+                )}</button>`
+            )
+            .join("")
+        : `<span class="order-placeholder">Click the words above in order...</span>`;
+
+      return `
+        <div class="item-row order-item" id="row-${key}">
+          <div class="order-top">
+            <span class="item-num">${item.num}</span>
+            <div class="scramble-bank">${bankHtml}</div>
+          </div>
+          <div class="order-sentence-line">
+            <span class="order-prefix">${item.prefix}</span>
+            ${placedHtml}
+            <span class="order-suffix">${item.suffix}</span>
+            <button type="button" class="btn btn-ghost clear-order-btn" data-order-clear="${key}">Clear</button>
+          </div>
+          <span class="correction-hint" id="hint-${key}" hidden></span>
+        </div>`;
+    })
+    .join("");
+
+  // 5b
+  const sec5b = DATA.grammar5b;
+  const rows5b = sec5b.items
+    .map((item) => {
+      if (item.example) {
+        return `
+          <div class="item-row example-row">
+            <span class="item-num">${item.num}</span>
+            <div class="item-body dialogue">
+              <div class="dialogue-line"><span class="speaker">A</span><span>${item.a}</span></div>
+              <div class="dialogue-line"><span class="speaker b">B</span><span>${item.bBefore}<span class="example-answer">${item.exampleAns}</span>${item.bAfter} <span class="prompt-cue">${item.cue}</span></span></div>
+            </div>
+          </div>`;
+      }
+      const id = `5b_${item.num}`;
+      const val = escapeHtml(state.inputs[id] || "");
+      return `
+        <div class="item-row" id="row-${id}">
+          <span class="item-num">${item.num}</span>
+          <div class="item-body dialogue">
+            <div class="dialogue-line"><span class="speaker">A</span><span>${item.a}</span></div>
+            <div class="dialogue-line">
+              <span class="speaker b">B</span>
+              <span>${item.bBefore}<input type="text" class="blank-input lg" data-id="${id}" data-section="grammar5b" value="${val}" autocomplete="off" spellcheck="false" /><span class="correction-hint" id="hint-${id}" hidden></span>${item.bAfter} <span class="prompt-cue">${item.cue}</span></span>
+            </div>
+          </div>
+        </div>`;
+    })
+    .join("");
+
+  // 5c
+  const sec5c = DATA.grammar5c;
+  const rows5c = sec5c.items
+    .map((item) => {
+      const cls = item.example ? "item-row example-row" : "item-row";
+      return `
+        <div class="${cls}" id="row-5c_${item.num}">
+          <span class="item-num">${item.num}</span>
+          <div class="item-body">${renderInlineParts(item.parts, "grammar5c")}</div>
+        </div>`;
+    })
+    .join("");
+
+  // 5d
+  const sec5d = DATA.grammar5d;
+  const openCards = state.open5d
+    .map((entry, idx) => {
+      const options = sec5d.questionOptions
+        .map((q, qIdx) => `<option value="${qIdx + 1}" ${Number(entry.q) === qIdx + 1 ? "selected" : ""}>${escapeHtml(q)}</option>`)
+        .join("");
+      return `
+        <div class="open-card">
+          <label style="font-size:0.78rem;font-weight:700;color:var(--accent-blue);">Answer ${idx + 1}</label>
+          <select data-open-q="${idx}">${options}</select>
+          <textarea data-open-text="${idx}" placeholder="Write your full sentence about you...">${escapeHtml(entry.text || "")}</textarea>
+        </div>`;
+    })
+    .join("");
+
+  return `
+    <section class="section-group" data-group="grammar-5">
+      <div class="unit-banner">
+        <div>
+          <h2>Unit 3A · Grammar — <em>get</em> (Exercise 5)</h2>
+          <p class="subtitle">Word order, causative &amp; passive <em>get</em>, expressions, and personal questions</p>
+        </div>
+        <span class="page-tag">WB pp. 19–20</span>
+      </div>
+
+      <article class="exercise-card" id="card-grammar5a">
+        ${renderCardHeader("grammar5a", "5a", sec5a.title, sec5a.subtitle)}
+        <div class="items-list">${rows5a}</div>
+      </article>
+
+      <article class="exercise-card" id="card-grammar5b">
+        ${renderCardHeader("grammar5b", "5b", sec5b.title, sec5b.subtitle)}
+        <div class="items-list">${rows5b}</div>
+      </article>
+
+      <article class="exercise-card" id="card-grammar5c">
+        ${renderCardHeader("grammar5c", "5c", sec5c.title, sec5c.subtitle)}
+        ${renderWordBank(sec5c.wordBank, "grammar5c")}
+        <div class="items-list">${rows5c}</div>
+      </article>
+
+      <article class="exercise-card" id="card-grammar5d">
+        <div class="exercise-header">
+          <div>
+            <div class="exercise-title">
+              <span class="ex-letter">5d</span>
+              <h3>${sec5d.title}</h3>
+            </div>
+            <p class="exercise-subtitle">${sec5d.subtitle}</p>
+          </div>
+          <div class="exercise-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="copy-5d-btn">Copy My 6 Answers</button>
+          </div>
+        </div>
+        <p class="exercise-subtitle" style="margin-bottom:14px;">Example: <span class="example-answer">${sec5d.example}</span></p>
+        <div class="open-grid">${openCards}</div>
+      </article>
+    </section>
+  `;
+}
+
+function renderVocab3B() {
+  // 1a
+  const sec1a = DATA.vocab1a;
+  const rows1a = sec1a.items
+    .map((item) => {
+      if (item.example) {
+        return `
+          <div class="item-row example-row">
+            <span class="item-num">${item.num}</span>
+            <div class="item-body">${item.before}<span class="example-answer">${item.exampleAns}</span>${item.after}</div>
+          </div>`;
+      }
+      const id = `1a_${item.num}`;
+      const val = escapeHtml(state.inputs[id] || "");
+      return `
+        <div class="item-row" id="row-${id}">
+          <span class="item-num">${item.num}</span>
+          <div class="item-body">
+            ${item.before}<input type="text" class="blank-input md" data-id="${id}" data-section="vocab1a" value="${val}" autocomplete="off" spellcheck="false" /><span class="correction-hint" id="hint-${id}" hidden></span>${item.after}
+          </div>
+        </div>`;
+    })
+    .join("");
+
+  // 1b
+  const sec1b = DATA.vocab1b;
+  const rows1b = sec1b.items
+    .map((item) => {
+      if (item.example) {
+        return `
+          <div class="item-row example-row">
+            <span class="item-num">${item.num}</span>
+            <div class="item-body">${item.before}<span class="letter-pattern">${item.pattern}</span> <span class="example-answer">${item.exampleAns}</span>${item.after}</div>
+          </div>`;
+      }
+      const id = `1b_${item.num}`;
+      const val = escapeHtml(state.inputs[id] || "");
+      return `
+        <div class="item-row" id="row-${id}">
+          <span class="item-num">${item.num}</span>
+          <div class="item-body">
+            ${item.before}<span class="letter-pattern">${item.pattern}</span><input type="text" class="blank-input md" data-id="${id}" data-section="vocab1b" value="${val}" placeholder="full word" autocomplete="off" spellcheck="false" /><span class="correction-hint" id="hint-${id}" hidden></span>${item.after}
+          </div>
+        </div>`;
+    })
+    .join("");
+
+  // 1c
+  const sec1c = DATA.vocab1c;
+  const rows1c = sec1c.items
+    .map((item) => {
+      const key = `1c_${item.num}`;
+      const picked = item.example ? item.metaAnswer : state.meta[key] || "";
+      const aBtnCls = `meta-btn ${picked === "a" ? "selected" : ""}`;
+      const bBtnCls = `meta-btn ${picked === "b" ? "selected" : ""}`;
+      return `
+        <div class="pair-card ${item.example ? "example-row" : ""}" id="row-${key}">
+          <div class="pair-sub">
+            <span class="item-num">${item.num}</span>
+            <button type="button" class="${aBtnCls}" data-meta="${key}" data-choice="a" ${item.example ? "disabled" : ""} title="Click to circle as metaphorical">a</button>
+            <div class="item-body">${renderInlineParts(item.a, "vocab1c")}</div>
+          </div>
+          <div class="pair-sub">
+            <span class="item-num"></span>
+            <button type="button" class="${bBtnCls}" data-meta="${key}" data-choice="b" ${item.example ? "disabled" : ""} title="Click to circle as metaphorical">b</button>
+            <div class="item-body">${renderInlineParts(item.b, "vocab1c")}</div>
+          </div>
+          <span class="correction-hint" id="hint-meta-${key}" hidden></span>
+        </div>`;
+    })
+    .join("");
+
+  return `
+    <section class="section-group" data-group="vocab-3b">
+      <div class="unit-banner unit-3b">
+        <div>
+          <h2>Unit 3B · Dramatic licence — Vocabulary</h2>
+          <p class="subtitle">Conflict and warfare (nouns, verbs, literal vs. metaphorical uses)</p>
+        </div>
+        <span class="page-tag">WB p. 21</span>
+      </div>
+
+      <article class="exercise-card unit-3b-card" id="card-vocab1a">
+        ${renderCardHeader("vocab1a", "1a", sec1a.title, sec1a.subtitle, true)}
+        ${renderWordBank(sec1a.wordBank, "vocab1a")}
+        <div class="items-list">${rows1a}</div>
+      </article>
+
+      <article class="exercise-card unit-3b-card" id="card-vocab1b">
+        ${renderCardHeader("vocab1b", "1b", sec1b.title, sec1b.subtitle, true)}
+        <div class="items-list">${rows1b}</div>
+      </article>
+
+      <article class="exercise-card unit-3b-card" id="card-vocab1c">
+        ${renderCardHeader("vocab1c", "1c", sec1c.title, sec1c.subtitle, true)}
+        ${renderWordBank(sec1c.wordBank, "vocab1c")}
+        <div class="meta-legend">🟣 Click the <strong>a</strong> or <strong>b</strong> circle next to each pair to mark the <em>metaphorical</em> sentence.</div>
+        <div class="items-list">${rows1c}</div>
+      </article>
+    </section>
+  `;
+}
+
+/* ============================================================
+   Checking & Scoring Logic
+   ============================================================ */
+function evaluateSection(sectionId, showVisual = true) {
+  let correct = 0;
+  let total = 0;
+
+  if (sectionId === "vocab3c" || sectionId === "grammar5b" || sectionId === "vocab1a" || sectionId === "vocab1b") {
+    const prefixMap = { vocab3c: "3c", grammar5b: "5b", vocab1a: "1a", vocab1b: "1b" };
+    const pref = prefixMap[sectionId];
+    DATA[sectionId].items.forEach((item) => {
+      if (item.example) return;
+      total++;
+      const id = `${pref}_${item.num}`;
+      const val = state.inputs[id] || "";
+      const ok = isMatch(val, item.answers);
+      if (ok) correct++;
+      if (showVisual) {
+        const input = document.querySelector(`input[data-id="${id}"]`);
+        const row = document.getElementById(`row-${id}`);
+        const hint = document.getElementById(`hint-${id}`);
+        if (input && row && hint) {
+          input.classList.remove("correct", "wrong");
+          row.classList.remove("state-correct", "state-wrong");
+          if (ok) {
+            input.classList.add("correct");
+            row.classList.add("state-correct");
+            hint.hidden = true;
+          } else {
+            input.classList.add("wrong");
+            row.classList.add("state-wrong");
+            hint.textContent = `✓ ${item.answers[0]}`;
+            hint.hidden = false;
+          }
+        }
+      }
+    });
+  } else if (sectionId === "grammar5a") {
+    DATA.grammar5a.items.forEach((item) => {
+      if (item.example) return;
+      total++;
+      const key = `5a_${item.num}`;
+      const indices = state.order[key] || [];
+      const built = indices.map((i) => item.words[i]).join(" ");
+      const ok = isMatch(built, item.answers);
+      if (ok) correct++;
+      if (showVisual) {
+        const row = document.getElementById(`row-${key}`);
+        const hint = document.getElementById(`hint-${key}`);
+        if (row && hint) {
+          row.classList.remove("state-correct", "state-wrong");
+          if (ok) {
+            row.classList.add("state-correct");
+            hint.hidden = true;
+          } else {
+            row.classList.add("state-wrong");
+            hint.textContent = `✓ ${item.prefix} ${item.answers[0]}${item.suffix}`;
+            hint.hidden = false;
+          }
+        }
+      }
+    });
+  } else if (sectionId === "grammar5c") {
+    DATA.grammar5c.items.forEach((item) => {
+      if (item.example) return;
+      let itemAllOk = true;
+      item.parts.forEach((p) => {
+        if (typeof p === "object" && p.id) {
+          total++;
+          const ok = isMatch(state.inputs[p.id] || "", p.answers);
+          if (ok) correct++;
+          else itemAllOk = false;
+          if (showVisual) {
+            const input = document.querySelector(`input[data-id="${p.id}"]`);
+            const hint = document.getElementById(`hint-${p.id}`);
+            if (input && hint) {
+              input.classList.remove("correct", "wrong");
+              if (ok) {
+                input.classList.add("correct");
+                hint.hidden = true;
+              } else {
+                input.classList.add("wrong");
+                hint.textContent = `✓ ${p.answers[0]}`;
+                hint.hidden = false;
+              }
+            }
+          }
+        }
+      });
+      if (showVisual) {
+        const row = document.getElementById(`row-5c_${item.num}`);
+        if (row) {
+          row.classList.remove("state-correct", "state-wrong");
+          row.classList.add(itemAllOk ? "state-correct" : "state-wrong");
+        }
+      }
+    });
+  } else if (sectionId === "vocab1c") {
+    DATA.vocab1c.items.forEach((item) => {
+      if (item.example) return;
+      const key = `1c_${item.num}`;
+      // Check verb blanks
+      [...item.a, ...item.b].forEach((p) => {
+        if (typeof p === "object" && p.id) {
+          total++;
+          const ok = isMatch(state.inputs[p.id] || "", p.answers);
+          if (ok) correct++;
+          if (showVisual) {
+            const input = document.querySelector(`input[data-id="${p.id}"]`);
+            const hint = document.getElementById(`hint-${p.id}`);
+            if (input && hint) {
+              input.classList.remove("correct", "wrong");
+              if (ok) {
+                input.classList.add("correct");
+                hint.hidden = true;
+              } else {
+                input.classList.add("wrong");
+                hint.textContent = `✓ ${p.answers[0]}`;
+                hint.hidden = false;
+              }
+            }
+          }
+        }
+      });
+      // Check metaphorical selection
+      total++;
+      const picked = state.meta[key] || "";
+      const metaOk = picked === item.metaAnswer;
+      if (metaOk) correct++;
+      if (showVisual) {
+        const btns = document.querySelectorAll(`button[data-meta="${key}"]`);
+        const hint = document.getElementById(`hint-meta-${key}`);
+        btns.forEach((b) => {
+          b.classList.remove("correct", "wrong");
+          const ch = b.dataset.choice;
+          if (ch === picked) {
+            b.classList.add(metaOk ? "correct" : "wrong");
+          }
+        });
+        if (hint) {
+          if (metaOk) {
+            hint.hidden = true;
+          } else {
+            hint.textContent = `Metaphorical sentence: (${item.metaAnswer})`;
+            hint.hidden = false;
+          }
+        }
+      }
+    });
+  }
+
+  const badge = document.getElementById(`score-${sectionId}`);
+  if (badge) {
+    badge.textContent = `${correct} / ${total}`;
+    badge.classList.toggle("perfect", total > 0 && correct === total);
+  }
+  return { correct, total };
+}
+
+function showAnswersForSection(sectionId) {
+  if (sectionId === "vocab3c" || sectionId === "grammar5b" || sectionId === "vocab1a" || sectionId === "vocab1b") {
+    const prefixMap = { vocab3c: "3c", grammar5b: "5b", vocab1a: "1a", vocab1b: "1b" };
+    const pref = prefixMap[sectionId];
+    DATA[sectionId].items.forEach((item) => {
+      if (item.example) return;
+      state.inputs[`${pref}_${item.num}`] = item.answers[0];
+    });
+  } else if (sectionId === "grammar5a") {
+    DATA.grammar5a.items.forEach((item) => {
+      if (item.example) return;
+      const targetWords = item.answers[0].split(" ");
+      const used = new Set();
+      const orderIdx = [];
+      targetWords.forEach((tw) => {
+        const idx = item.words.findIndex((w, i) => !used.has(i) && w.toLowerCase() === tw.toLowerCase());
+        if (idx !== -1) {
+          used.add(idx);
+          orderIdx.push(idx);
+        }
+      });
+      state.order[`5a_${item.num}`] = orderIdx;
+    });
+  } else if (sectionId === "grammar5c") {
+    DATA.grammar5c.items.forEach((item) => {
+      if (item.example) return;
+      item.parts.forEach((p) => {
+        if (typeof p === "object" && p.id) state.inputs[p.id] = p.answers[0];
+      });
+    });
+  } else if (sectionId === "vocab1c") {
+    DATA.vocab1c.items.forEach((item) => {
+      if (item.example) return;
+      [...item.a, ...item.b].forEach((p) => {
+        if (typeof p === "object" && p.id) state.inputs[p.id] = p.answers[0];
+      });
+      state.meta[`1c_${item.num}`] = item.metaAnswer;
+    });
+  }
+  state.checked[sectionId] = true;
+  saveState();
+  renderApp();
+  showToast("Answers revealed.");
+}
+
+function resetSection(sectionId) {
+  if (sectionId === "vocab3c" || sectionId === "grammar5b" || sectionId === "vocab1a" || sectionId === "vocab1b") {
+    const prefixMap = { vocab3c: "3c", grammar5b: "5b", vocab1a: "1a", vocab1b: "1b" };
+    const pref = prefixMap[sectionId];
+    DATA[sectionId].items.forEach((item) => {
+      if (!item.example) delete state.inputs[`${pref}_${item.num}`];
+    });
+  } else if (sectionId === "grammar5a") {
+    DATA.grammar5a.items.forEach((item) => {
+      if (!item.example) delete state.order[`5a_${item.num}`];
+    });
+  } else if (sectionId === "grammar5c") {
+    DATA.grammar5c.items.forEach((item) => {
+      if (item.example) return;
+      item.parts.forEach((p) => {
+        if (typeof p === "object" && p.id) delete state.inputs[p.id];
+      });
+    });
+  } else if (sectionId === "vocab1c") {
+    DATA.vocab1c.items.forEach((item) => {
+      if (item.example) return;
+      [...item.a, ...item.b].forEach((p) => {
+        if (typeof p === "object" && p.id) delete state.inputs[p.id];
+      });
+      delete state.meta[`1c_${item.num}`];
+    });
+  }
+  delete state.checked[sectionId];
+  saveState();
+  renderApp();
+  showToast("Section cleared.");
+}
+
+function updateScoresAndBanks() {
+  const sections = ["vocab3c", "grammar5a", "grammar5b", "grammar5c", "vocab1a", "vocab1b", "vocab1c"];
+  let totalCorrect = 0;
+  let totalAll = 0;
+
+  const groupTotals = {
+    "3c": { c: 0, t: 0 },
+    "5": { c: 0, t: 0 },
+    "3b": { c: 0, t: 0 }
+  };
+
+  sections.forEach((sec) => {
+    const res = evaluateSection(sec, Boolean(state.checked[sec]));
+    totalCorrect += res.correct;
+    totalAll += res.total;
+    if (sec === "vocab3c") {
+      groupTotals["3c"].c += res.correct;
+      groupTotals["3c"].t += res.total;
+    } else if (sec.startsWith("grammar5")) {
+      groupTotals["5"].c += res.correct;
+      groupTotals["5"].t += res.total;
+    } else {
+      groupTotals["3b"].c += res.correct;
+      groupTotals["3b"].t += res.total;
+    }
+  });
+
+  document.getElementById("global-score-text").textContent = `${totalCorrect} / ${totalAll} correct`;
+  const pct = totalAll ? Math.round((totalCorrect / totalAll) * 100) : 0;
+  document.getElementById("global-progress-fill").style.width = `${pct}%`;
+
+  document.getElementById("count-3c").textContent = `${groupTotals["3c"].c}/${groupTotals["3c"].t}`;
+  document.getElementById("count-5").textContent = `${groupTotals["5"].c}/${groupTotals["5"].t}`;
+  document.getElementById("count-3b").textContent = `${groupTotals["3b"].c}/${groupTotals["3b"].t}`;
+
+  // Dim used word-bank chips dynamically
+  ["grammar5c", "vocab1a", "vocab1c"].forEach((secId) => {
+    const allInputs = Array.from(document.querySelectorAll(`input[data-section="${secId}"]`))
+      .map((el) => normalize(el.value))
+      .join(" | ");
+    document.querySelectorAll(`.word-chip[data-bank="${secId}"]`).forEach((chip) => {
+      if (chip.disabled) return;
+      const w = normalize(chip.dataset.word);
+      const base = w.split(" ")[0];
+      const isUsed = allInputs.includes(w) || (secId === "vocab1c" && base.length > 3 && allInputs.includes(base.slice(0, -1)));
+      chip.classList.toggle("used", isUsed);
+    });
+  });
+}
+
+/* ============================================================
+   Main Render & Event Delegation
+   ============================================================ */
+function applyTabVisibility() {
+  document.querySelectorAll(".section-group").forEach((el) => {
+    const grp = el.dataset.group;
+    el.classList.toggle("hidden", activeTab !== "all" && activeTab !== grp);
+  });
+  document.querySelectorAll("#section-tabs .tab").forEach((t) => {
+    t.classList.toggle("active", t.dataset.tab === activeTab);
+  });
+}
+
+function renderApp() {
+  const root = document.getElementById("app-root");
+  root.innerHTML = renderVocab3c() + renderGrammar5() + renderVocab3B();
+  applyTabVisibility();
+  updateScoresAndBanks();
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme || "dark");
+  document.getElementById("theme-icon").textContent = state.theme === "light" ? "🌙" : "☀️";
+}
+
+function initEvents() {
+  const root = document.getElementById("app-root");
+
+  // Track focused input for word-bank click insertion
+  root.addEventListener("focusin", (e) => {
+    if (e.target.matches("input.blank-input")) {
+      lastFocusedInput = e.target;
+    }
+  });
+
+  // Save text inputs live
+  root.addEventListener("input", (e) => {
+    if (e.target.matches("input.blank-input")) {
+      const id = e.target.dataset.id;
+      const sec = e.target.dataset.section;
+      state.inputs[id] = e.target.value;
+      delete state.checked[sec];
+      e.target.classList.remove("correct", "wrong");
+      saveState();
+      updateScoresAndBanks();
+    } else if (e.target.matches("textarea[data-open-text]")) {
+      const idx = Number(e.target.dataset.openText);
+      state.open5d[idx].text = e.target.value;
+      saveState();
+    }
+  });
+
+  root.addEventListener("change", (e) => {
+    if (e.target.matches("select[data-open-q]")) {
+      const idx = Number(e.target.dataset.openQ);
+      state.open5d[idx].q = Number(e.target.value);
+      saveState();
+    }
+  });
+
+  // Click delegation
+  root.addEventListener("click", (e) => {
+    const actionBtn = e.target.closest("button[data-action]");
+    if (actionBtn) {
+      const { action, section } = actionBtn.dataset;
+      if (action === "check") {
+        state.checked[section] = true;
+        saveState();
+        const res = evaluateSection(section, true);
+        updateScoresAndBanks();
+        showToast(`${res.correct} / ${res.total} correct!`);
+      } else if (action === "show") {
+        showAnswersForSection(section);
+      } else if (action === "reset") {
+        resetSection(section);
+      }
+      return;
+    }
+
+    // Word bank click -> insert into focused input (or first empty input in that section)
+    const chip = e.target.closest(".word-chip");
+    if (chip && !chip.disabled) {
+      const secId = chip.dataset.bank;
+      let target =
+        lastFocusedInput && lastFocusedInput.dataset.section === secId
+          ? lastFocusedInput
+          : Array.from(document.querySelectorAll(`input[data-section="${secId}"]`)).find((i) => !i.value.trim());
+      if (target) {
+        target.value = target.value ? `${target.value.trim()} ${chip.dataset.word}` : chip.dataset.word;
+        target.dispatchEvent(new Event("input", { bubbles: true }));
+        target.focus();
+      } else {
+        showToast("Click a blank first to insert the word.");
+      }
+      return;
+    }
+
+    // 5a word order tiles
+    const addTile = e.target.closest("button[data-order-add]");
+    if (addTile && !addTile.disabled) {
+      const key = addTile.dataset.orderAdd;
+      const idx = Number(addTile.dataset.idx);
+      state.order[key] = [...(state.order[key] || []), idx];
+      delete state.checked.grammar5a;
+      saveState();
+      renderApp();
+      return;
+    }
+
+    const remTile = e.target.closest("button[data-order-remove]");
+    if (remTile) {
+      const key = remTile.dataset.orderRemove;
+      const pos = Number(remTile.dataset.pos);
+      const arr = [...(state.order[key] || [])];
+      arr.splice(pos, 1);
+      state.order[key] = arr;
+      delete state.checked.grammar5a;
+      saveState();
+      renderApp();
+      return;
+    }
+
+    const clearOrder = e.target.closest("button[data-order-clear]");
+    if (clearOrder) {
+      const key = clearOrder.dataset.orderClear;
+      state.order[key] = [];
+      delete state.checked.grammar5a;
+      saveState();
+      renderApp();
+      return;
+    }
+
+    // 1c metaphorical circle toggle
+    const metaBtn = e.target.closest("button[data-meta]");
+    if (metaBtn && !metaBtn.disabled) {
+      const key = metaBtn.dataset.meta;
+      state.meta[key] = metaBtn.dataset.choice;
+      delete state.checked.vocab1c;
+      saveState();
+      renderApp();
+      return;
+    }
+
+    // Copy 5d answers
+    if (e.target.id === "copy-5d-btn") {
+      const lines = state.open5d.map((item, i) => {
+        const qLabel = DATA.grammar5d.questionOptions[Number(item.q) - 1] || `Q${item.q}`;
+        return `${i + 1}. ${qLabel}\n   ${item.text.trim() || "(no answer yet)"}`;
+      });
+      navigator.clipboard?.writeText(lines.join("\n\n")).then(() => {
+        showToast("Copied your 6 answers to clipboard!");
+      });
+    }
+  });
+
+  // Tabs
+  document.getElementById("section-tabs").addEventListener("click", (e) => {
+    const tab = e.target.closest(".tab");
+    if (!tab) return;
+    activeTab = tab.dataset.tab;
+    applyTabVisibility();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  // Theme toggle
+  document.getElementById("theme-toggle").addEventListener("click", () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    saveState();
+    applyTheme();
+  });
+
+  // Print
+  document.getElementById("print-btn").addEventListener("click", () => window.print());
+
+  // Footer global Check All / Reset All
+  document.getElementById("check-all-btn").addEventListener("click", () => {
+    ["vocab3c", "grammar5a", "grammar5b", "grammar5c", "vocab1a", "vocab1b", "vocab1c"].forEach((s) => {
+      state.checked[s] = true;
+    });
+    saveState();
+    updateScoresAndBanks();
+    showToast("All exercises checked!");
+  });
+
+  document.getElementById("reset-all-btn").addEventListener("click", () => {
+    if (!confirm("Reset all your answers across every exercise?")) return;
+    const theme = state.theme;
+    state = {
+      inputs: {},
+      order: {},
+      meta: {},
+      open5d: Array.from({ length: 6 }, (_, i) => ({ q: i + 1, text: "" })),
+      checked: {},
+      theme
+    };
+    saveState();
+    renderApp();
+    showToast("All progress reset.");
+  });
+}
+
+applyTheme();
+initEvents();
+renderApp();
