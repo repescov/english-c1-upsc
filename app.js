@@ -789,7 +789,7 @@ function renderVocab3c() {
         <div class="item-row" id="row-${id}">
           <span class="item-num">${item.num}</span>
           <div class="item-body">
-            ${item.before}<input type="text" class="blank-input sm" data-id="${id}" data-section="vocab3c" value="${val}" placeholder="particle" autocomplete="off" spellcheck="false" /><span class="correction-hint" id="hint-${id}" hidden></span>${item.after}
+            ${item.before}<input type="text" class="blank-input sm" data-id="${id}" data-section="vocab3c" value="${val}" autocomplete="off" spellcheck="false" /><span class="correction-hint" id="hint-${id}" hidden></span>${item.after}
           </div>
         </div>`;
     })
@@ -1014,7 +1014,7 @@ function renderVocab3B() {
         <div class="item-row" id="row-${id}">
           <span class="item-num">${item.num}</span>
           <div class="item-body">
-            ${item.before}<span class="letter-pattern">${item.pattern}</span><input type="text" class="blank-input md" data-id="${id}" data-section="vocab1b" value="${val}" placeholder="full word" autocomplete="off" spellcheck="false" /><span class="correction-hint" id="hint-${id}" hidden></span>${item.after}
+            ${item.before}<span class="letter-pattern">${item.pattern}</span><input type="text" class="blank-input md" data-id="${id}" data-section="vocab1b" value="${val}" autocomplete="off" spellcheck="false" /><span class="correction-hint" id="hint-${id}" hidden></span>${item.after}
           </div>
         </div>`;
     })

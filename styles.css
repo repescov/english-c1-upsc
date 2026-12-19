@@ -556,6 +556,11 @@ body {
   border-radius: 6px;
 }
 
+.correction-hint[hidden],
+[hidden] {
+  display: none !important;
+}
+
 /* 5a Word Order */
 .order-item {
   flex-direction: column;
