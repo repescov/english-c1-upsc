@@ -936,6 +936,26 @@ const HOMEWORK_GROUPS = [
 
 const ALL_EXERCISES = HOMEWORK_GROUPS.flatMap((g) => g.exercises.map((ex) => ({ ...ex, groupTitle: g.title })));
 const GRADED_SECTIONS = ["vocab3c", "grammar5a", "grammar5b", "grammar5c", "vocab1a", "vocab1b", "vocab1c", "pron2a", "lic3", "grammar4a", "grammar4b"];
+const GENERIC_EXERCISES = {};
+const GENERIC_WORD_BANKS = [];
+
+// Register external declarative unit modules (e.g. data/unit4.js, data/unit5.js...)
+(window.WB_MODULES || []).forEach((mod) => {
+  if (mod.hints) Object.assign(HINTS, mod.hints);
+  if (mod.exercises) {
+    Object.entries(mod.exercises).forEach(([id, cfg]) => {
+      GENERIC_EXERCISES[id] = cfg;
+      if (cfg.type !== "open") GRADED_SECTIONS.push(id);
+      if (cfg.wordBank) GENERIC_WORD_BANKS.push(id);
+    });
+  }
+  if (mod.groups) {
+    mod.groups.forEach((g) => {
+      HOMEWORK_GROUPS.push(g);
+      g.exercises.forEach((ex) => ALL_EXERCISES.push({ ...ex, groupTitle: g.title }));
+    });
+  }
+});
 
 const THEME_KEY = "ef4_adv_wb_theme";
 const GUEST_DISMISSED_KEY = "ef4_adv_wb_guest_seen";
@@ -1800,10 +1820,320 @@ function renderGrammar4c() {
 /* ============================================================
    Checking & Scoring Logic
    ============================================================ */
+function renderGenericExercise(exId) {
+  const cfg = GENERIC_EXERCISES[exId];
+  if (!cfg) return "";
+
+  const passageHtml = cfg.passage
+    ? `<div class="passage-box">${cfg.passageTitle ? `<h4>${cfg.passageTitle}</h4>` : ""}${cfg.passage}</div>`
+    : "";
+  const bankHtml = cfg.wordBank ? renderWordBank(cfg.wordBank, exId) : "";
+
+  let bodyHtml = "";
+
+  if (cfg.type === "blanks") {
+    const rows = cfg.items
+      .map((item) => {
+        const id = `${exId}_${item.num}`;
+        if (item.example) {
+          if (item.a !== undefined) {
+            return `
+              <div class="item-row example-row">
+                <span class="item-num">${item.num}</span>
+                <div class="item-body dialogue">
+                  <div class="dialogue-line"><span class="speaker">A</span><span>${item.a}</span></div>
+                  <div class="dialogue-line"><span class="speaker b">B</span><span>${item.bBefore}<span class="example-answer">${item.exampleAns}</span>${item.bAfter || ""} ${item.cue ? `<span class="prompt-cue">${item.cue}</span>` : ""}</span></div>
+                </div>
+              </div>`;
+          }
+          return `
+            <div class="item-row example-row">
+              <span class="item-num">${item.num}</span>
+              <div class="item-body">${item.before || ""}${item.clue ? `<span class="letter-pattern">${item.clue}</span>` : ""}<span class="example-answer">${item.exampleAns}</span>${item.after || ""} ${item.cue ? `<span class="prompt-cue">${item.cue}</span>` : ""}</div>
+            </div>`;
+        }
+        const val = escapeHtml(state.inputs[id] || "");
+        const sz = item.size || cfg.inputSize || "md";
+        if (item.a !== undefined) {
+          return `
+            <div class="item-row" id="row-${id}">
+              <span class="item-num">${item.num}</span>
+              <div class="item-body dialogue">
+                <div class="dialogue-line"><span class="speaker">A</span><span>${item.a}</span></div>
+                <div class="dialogue-line">
+                  <span class="speaker b">B</span>
+                  <span>${item.bBefore || ""}${item.clue ? `<span class="letter-pattern">${item.clue}</span>` : ""}<input type="text" class="blank-input ${sz}" data-id="${id}" data-section="${exId}" value="${val}" autocomplete="off" spellcheck="false" /><span class="correction-hint" id="hint-${id}" hidden></span>${item.bAfter || ""} ${item.cue ? `<span class="prompt-cue">${item.cue}</span>` : ""}</span>
+                </div>
+                ${renderHintBox(id)}
+              </div>
+              ${renderHintBtn(id)}
+            </div>`;
+        }
+        return `
+          <div class="item-row" id="row-${id}">
+            <span class="item-num">${item.num}</span>
+            <div class="item-body">
+              ${item.before || ""}${item.clue ? `<span class="letter-pattern">${item.clue}</span>` : ""}<input type="text" class="blank-input ${sz}" data-id="${id}" data-section="${exId}" value="${val}" autocomplete="off" spellcheck="false" /><span class="correction-hint" id="hint-${id}" hidden></span>${item.after || ""} ${item.cue ? `<span class="prompt-cue">${item.cue}</span>` : ""}
+              ${renderHintBox(id)}
+            </div>
+            ${renderHintBtn(id)}
+          </div>`;
+      })
+      .join("");
+    bodyHtml = `<div class="items-list">${rows}</div>`;
+  } else if (cfg.type === "choice") {
+    const rows = cfg.items
+      .map((item) => {
+        const key = `${exId}_${item.num}`;
+        const picked = item.example ? item.answer : state.choices[key] || "";
+        const opts = item.options
+          .map(
+            (opt) =>
+              `<button type="button" class="choice-btn ${picked === opt ? "selected" : ""}" data-choice-key="${key}" data-choice-val="${escapeHtml(
+                opt
+              )}" data-section="${exId}" ${item.example ? "disabled" : ""}>${escapeHtml(opt)}</button>`
+          )
+          .join(" / ");
+        return `
+          <div class="item-row ${item.example ? "example-row" : ""}" id="row-${key}">
+            <span class="item-num">${item.num}</span>
+            <div class="item-body">
+              ${item.before || ""}${opts}${item.after || ""}
+              <span class="correction-hint" id="hint-${key}" hidden></span>
+              ${item.example ? "" : renderHintBox(key)}
+            </div>
+            ${item.example ? "" : renderHintBtn(key)}
+          </div>`;
+      })
+      .join("");
+    bodyHtml = `<div class="items-list">${rows}</div>`;
+  } else if (cfg.type === "match") {
+    const usedLetters = new Set();
+    cfg.items.forEach((it) => {
+      if (it.example) usedLetters.add(it.answer);
+      else if (state.choices[`${exId}_${it.num}`]) usedLetters.add(state.choices[`${exId}_${it.num}`]);
+    });
+    const optionsBox = `<div class="match-options-box">${cfg.matchOptions
+      .map(
+        (opt) =>
+          `<div class="match-opt-item ${usedLetters.has(opt.letter) ? "used" : ""}"><strong>${opt.letter}</strong> ${opt.text}</div>`
+      )
+      .join("")}</div>`;
+
+    const rows = cfg.items
+      .map((item) => {
+        const key = `${exId}_${item.num}`;
+        if (item.example) {
+          return `
+            <div class="item-row example-row">
+              <span class="item-num">${item.num}</span>
+              <div class="item-body">${item.prompt} <span class="example-answer">${item.answer}</span></div>
+            </div>`;
+        }
+        const picked = state.choices[key] || "";
+        const optsHtml = `<option value="">—</option>${cfg.matchOptions
+          .map((o) => `<option value="${o.letter}" ${picked === o.letter ? "selected" : ""}>${o.letter}</option>`)
+          .join("")}`;
+        return `
+          <div class="item-row" id="row-${key}">
+            <span class="item-num">${item.num}</span>
+            <div class="item-body">
+              ${item.prompt}
+              <select class="match-select" data-match-key="${key}" data-section="${exId}">${optsHtml}</select>
+              <span class="correction-hint" id="hint-${key}" hidden></span>
+              ${renderHintBox(key)}
+            </div>
+            ${renderHintBtn(key)}
+          </div>`;
+      })
+      .join("");
+    bodyHtml = optionsBox + `<div class="items-list">${rows}</div>`;
+  } else if (cfg.type === "rewrite") {
+    const rows = cfg.items
+      .map((item) => {
+        const id = `${exId}_${item.num}`;
+        if (item.example) {
+          return `
+            <div class="item-row example-row">
+              <span class="item-num">${item.num}</span>
+              <div class="item-body">
+                <div class="rewrite-prompt">${item.prompt} ${item.cue ? `<span class="prompt-cue">${item.cue}</span>` : ""}</div>
+                <div class="rewrite-line"><strong>${item.prefix || ""}</strong> <span class="example-answer">${item.exampleAns}</span>${item.suffix || "."}</div>
+              </div>
+            </div>`;
+        }
+        const val = escapeHtml(state.inputs[id] || "");
+        return `
+          <div class="item-row" id="row-${id}">
+            <span class="item-num">${item.num}</span>
+            <div class="item-body">
+              <div class="rewrite-prompt">${item.prompt} ${item.cue ? `<span class="prompt-cue">${item.cue}</span>` : ""}</div>
+              <div class="rewrite-line">
+                <strong>${item.prefix || ""}</strong>
+                <input type="text" class="blank-input lg" data-id="${id}" data-section="${exId}" value="${val}" autocomplete="off" spellcheck="false" />${item.suffix || "."}
+              </div>
+              <span class="correction-hint" id="hint-${id}" hidden></span>
+              ${renderHintBox(id)}
+            </div>
+            ${renderHintBtn(id)}
+          </div>`;
+      })
+      .join("");
+    bodyHtml = `<div class="items-list">${rows}</div>`;
+  } else if (cfg.type === "open") {
+    const rows = cfg.items
+      .map((item) => {
+        const id = `${exId}_${item.num}`;
+        if (item.example) {
+          return `
+            <div class="item-row example-row">
+              <span class="item-num">${item.num}</span>
+              <div class="item-body">${item.prompt} <span class="example-answer">${item.exampleAns}</span></div>
+            </div>`;
+        }
+        const val = escapeHtml(state.inputs[id] || "");
+        return `
+          <div class="item-row" id="row-${id}">
+            <span class="item-num">${item.num}</span>
+            <div class="item-body open-4c-row">
+              <div>${item.prompt}</div>
+              <input type="text" class="open-4c-input blank-input" data-id="${id}" data-section="${exId}" value="${val}" placeholder="Write your answer..." />
+              ${renderHintBox(id)}
+            </div>
+            ${renderHintBtn(id)}
+          </div>`;
+      })
+      .join("");
+    return `
+      <article class="exercise-card" id="card-${exId}">
+        <div class="exercise-header">
+          <div>
+            <div class="exercise-title">
+              <span class="ex-letter">${cfg.letter}</span>
+              <h3>${cfg.title}</h3>
+            </div>
+            <p class="exercise-subtitle">${cfg.subtitle}</p>
+          </div>
+          <div class="exercise-actions">
+            <button type="button" class="btn btn-secondary btn-sm" data-copy-open="${exId}">Copy My Answers</button>
+          </div>
+        </div>
+        ${passageHtml}
+        <div class="items-list">${rows}</div>
+      </article>`;
+  }
+
+  return `
+    <article class="exercise-card" id="card-${exId}">
+      ${renderCardHeader(exId, cfg.letter, cfg.title, cfg.subtitle)}
+      ${passageHtml}
+      ${bankHtml}
+      ${bodyHtml}
+    </article>`;
+}
+
 function evaluateSection(sectionId, showVisual = true) {
   let correct = 0;
   let total = 0;
   let filled = 0;
+
+  if (GENERIC_EXERCISES[sectionId]) {
+    const cfg = GENERIC_EXERCISES[sectionId];
+    if (cfg.type === "blanks" || cfg.type === "rewrite") {
+      cfg.items.forEach((item) => {
+        if (item.example) return;
+        total++;
+        const id = `${sectionId}_${item.num}`;
+        const val = state.inputs[id] || "";
+        if (val.trim()) filled++;
+        const ok = isMatch(val, item.answers);
+        if (ok) correct++;
+        if (showVisual) {
+          const input = document.querySelector(`input[data-id="${id}"]`);
+          const row = document.getElementById(`row-${id}`);
+          const hint = document.getElementById(`hint-${id}`);
+          if (input && row && hint) {
+            input.classList.remove("correct", "wrong");
+            row.classList.remove("state-correct", "state-wrong");
+            if (ok) {
+              input.classList.add("correct");
+              row.classList.add("state-correct");
+              hint.hidden = true;
+            } else {
+              input.classList.add("wrong");
+              row.classList.add("state-wrong");
+              hint.textContent = `✓ ${item.answers[0]}`;
+              hint.hidden = false;
+            }
+          }
+        }
+      });
+    } else if (cfg.type === "choice") {
+      cfg.items.forEach((item) => {
+        if (item.example) return;
+        total++;
+        const key = `${sectionId}_${item.num}`;
+        const picked = state.choices[key] || "";
+        if (picked) filled++;
+        const ok = picked === item.answer;
+        if (ok) correct++;
+        if (showVisual) {
+          const row = document.getElementById(`row-${key}`);
+          const hint = document.getElementById(`hint-${key}`);
+          document.querySelectorAll(`button[data-choice-key="${key}"]`).forEach((b) => {
+            b.classList.remove("correct", "wrong");
+            if (b.dataset.choiceVal === picked) b.classList.add(ok ? "correct" : "wrong");
+          });
+          if (row && hint) {
+            row.classList.remove("state-correct", "state-wrong");
+            row.classList.add(ok ? "state-correct" : "state-wrong");
+            if (ok) hint.hidden = true;
+            else {
+              hint.textContent = `✓ ${item.answer}`;
+              hint.hidden = false;
+            }
+          }
+        }
+      });
+    } else if (cfg.type === "match") {
+      cfg.items.forEach((item) => {
+        if (item.example) return;
+        total++;
+        const key = `${sectionId}_${item.num}`;
+        const picked = state.choices[key] || "";
+        if (picked) filled++;
+        const ok = picked === item.answer;
+        if (ok) correct++;
+        if (showVisual) {
+          const sel = document.querySelector(`select[data-match-key="${key}"]`);
+          const row = document.getElementById(`row-${key}`);
+          const hint = document.getElementById(`hint-${key}`);
+          if (sel && row && hint) {
+            sel.classList.remove("correct", "wrong");
+            row.classList.remove("state-correct", "state-wrong");
+            sel.classList.add(ok ? "correct" : "wrong");
+            row.classList.add(ok ? "state-correct" : "state-wrong");
+            if (ok) hint.hidden = true;
+            else {
+              hint.textContent = `✓ ${item.answer}`;
+              hint.hidden = false;
+            }
+          }
+        }
+      });
+    }
+
+    const badge = document.getElementById(`score-${sectionId}`);
+    if (badge) {
+      badge.textContent = `${correct} / ${total}`;
+      badge.classList.toggle("perfect", total > 0 && correct === total);
+    }
+    const resetWrongBtn = document.getElementById(`reset-wrong-${sectionId}`);
+    if (resetWrongBtn) {
+      resetWrongBtn.hidden = !(showVisual && correct < total);
+    }
+    return { filled, correct, total };
+  }
 
   if (sectionId === "vocab3c" || sectionId === "grammar5b" || sectionId === "vocab1a" || sectionId === "vocab1b" || sectionId === "grammar4b") {
     const prefixMap = { vocab3c: "3c", grammar5b: "5b", vocab1a: "1a", vocab1b: "1b", grammar4b: "4b" };
@@ -2078,6 +2408,13 @@ function evaluateSection(sectionId, showVisual = true) {
 }
 
 function getExerciseProgress(exId) {
+  if (GENERIC_EXERCISES[exId] && GENERIC_EXERCISES[exId].type === "open") {
+    const items = GENERIC_EXERCISES[exId].items.filter((i) => !i.example);
+    const filled = items.filter((i) => (state.inputs[`${exId}_${i.num}`] || "").trim().length > 0).length;
+    const total = items.length;
+    const status = filled === total ? "done" : filled > 0 ? "partial" : "todo";
+    return { filled, correct: filled, total, status, isOpen: true };
+  }
   if (exId === "grammar5d") {
     const filled = (state.open5d || []).filter((x) => (x.text || "").trim().length > 0).length;
     const total = 6;
@@ -2098,6 +2435,20 @@ function getExerciseProgress(exId) {
 }
 
 function showAnswersForSection(sectionId) {
+  if (GENERIC_EXERCISES[sectionId]) {
+    const cfg = GENERIC_EXERCISES[sectionId];
+    cfg.items.forEach((item) => {
+      if (item.example) return;
+      const key = `${sectionId}_${item.num}`;
+      if (cfg.type === "blanks" || cfg.type === "rewrite") state.inputs[key] = item.answers[0];
+      else if (cfg.type === "choice" || cfg.type === "match") state.choices[key] = item.answer;
+    });
+    state.checked[sectionId] = true;
+    saveState();
+    renderApp();
+    showToast("Answers revealed.");
+    return;
+  }
   if (sectionId === "vocab3c" || sectionId === "grammar5b" || sectionId === "vocab1a" || sectionId === "vocab1b" || sectionId === "grammar4b") {
     const prefixMap = { vocab3c: "3c", grammar5b: "5b", vocab1a: "1a", vocab1b: "1b", grammar4b: "4b" };
     const pref = prefixMap[sectionId];
@@ -2166,6 +2517,20 @@ function showAnswersForSection(sectionId) {
 }
 
 function resetSection(sectionId) {
+  if (GENERIC_EXERCISES[sectionId]) {
+    const cfg = GENERIC_EXERCISES[sectionId];
+    cfg.items.forEach((item) => {
+      if (item.example) return;
+      const key = `${sectionId}_${item.num}`;
+      delete state.inputs[key];
+      delete state.choices[key];
+    });
+    delete state.checked[sectionId];
+    saveState();
+    renderApp();
+    showToast("Section cleared.");
+    return;
+  }
   if (sectionId === "vocab3c" || sectionId === "grammar5b" || sectionId === "vocab1a" || sectionId === "vocab1b" || sectionId === "grammar4b") {
     const prefixMap = { vocab3c: "3c", grammar5b: "5b", vocab1a: "1a", vocab1b: "1b", grammar4b: "4b" };
     const pref = prefixMap[sectionId];
@@ -2222,6 +2587,30 @@ function resetSection(sectionId) {
 
 function resetWrongForSection(sectionId) {
   let cleared = 0;
+
+  if (GENERIC_EXERCISES[sectionId]) {
+    const cfg = GENERIC_EXERCISES[sectionId];
+    cfg.items.forEach((item) => {
+      if (item.example) return;
+      const key = `${sectionId}_${item.num}`;
+      if (cfg.type === "blanks" || cfg.type === "rewrite") {
+        if (!isMatch(state.inputs[key] || "", item.answers)) {
+          if ((state.inputs[key] || "").trim()) cleared++;
+          delete state.inputs[key];
+        }
+      } else if (cfg.type === "choice" || cfg.type === "match") {
+        if ((state.choices[key] || "") !== item.answer) {
+          if (state.choices[key]) cleared++;
+          delete state.choices[key];
+        }
+      }
+    });
+    delete state.checked[sectionId];
+    saveState();
+    renderApp();
+    showToast(cleared > 0 ? `Reset ${cleared} wrong answer(s) — try again!` : "No wrong answers to reset.");
+    return;
+  }
 
   if (sectionId === "vocab3c" || sectionId === "grammar5b" || sectionId === "vocab1a" || sectionId === "vocab1b" || sectionId === "grammar4b") {
     const prefixMap = { vocab3c: "3c", grammar5b: "5b", vocab1a: "1a", vocab1b: "1b", grammar4b: "4b" };
@@ -2335,7 +2724,7 @@ function updateScoresAndBanks() {
   if (barEl) barEl.style.width = `${pct}%`;
 
   // Dim used word-bank chips dynamically
-  ["grammar5c", "vocab1a", "vocab1c", "lic3"].forEach((secId) => {
+  ["grammar5c", "vocab1a", "vocab1c", "lic3", ...GENERIC_WORD_BANKS].forEach((secId) => {
     const allInputs = Array.from(document.querySelectorAll(`input[data-section="${secId}"]`))
       .map((el) => normalize(el.value))
       .join(" | ");
@@ -2353,6 +2742,7 @@ function updateScoresAndBanks() {
    Main Menu & Exercise View Renderers
    ============================================================ */
 function renderSingleCard(exId) {
+  if (GENERIC_EXERCISES[exId]) return renderGenericExercise(exId);
   if (exId === "pron2a") return renderPron2a();
   if (exId === "lic3") return renderLic3();
   if (exId === "grammar4a") return renderGrammar4a();
@@ -2382,7 +2772,7 @@ function renderMainMenu() {
             ? { cls: "partial", label: "◐ Parțial" }
             : { cls: "todo", label: "○ Neînceput" };
 
-        const unitCls = ex.unit === "3B" ? "badge-3b" : "badge-3a";
+        const unitCls = ex.unit.startsWith("4") ? "badge-u4" : ex.unit.includes("&") || ex.unit.includes("1–3") ? "badge-rev" : ex.unit === "3B" ? "badge-3b" : "badge-3a";
         const progressLabel = prog.isOpen
           ? `${prog.filled} / ${prog.total} scrise`
           : `${prog.correct} / ${prog.total} corecte`;
@@ -2498,6 +2888,13 @@ function initEvents() {
       const idx = Number(e.target.dataset.openQ);
       state.open5d[idx].q = Number(e.target.value);
       saveState();
+    } else if (e.target.matches("select[data-match-key]")) {
+      const key = e.target.dataset.matchKey;
+      const sec = e.target.dataset.section;
+      state.choices[key] = e.target.value;
+      if (sec) delete state.checked[sec];
+      saveState();
+      renderApp();
     }
   });
 
@@ -2658,6 +3055,25 @@ function initEvents() {
       navigator.clipboard?.writeText(lines.join("\n\n")).then(() => {
         showToast("Copied your 6 answers to clipboard!");
       });
+      return;
+    }
+
+    // Copy generic open answers
+    const copyOpenBtn = e.target.closest("button[data-copy-open]");
+    if (copyOpenBtn) {
+      const exId = copyOpenBtn.dataset.copyOpen;
+      const cfg = GENERIC_EXERCISES[exId];
+      if (cfg) {
+        const lines = cfg.items
+          .filter((i) => !i.example)
+          .map((item) => {
+            const ans = (state.inputs[`${exId}_${item.num}`] || "").trim() || "(no answer yet)";
+            return `${item.num}. ${item.prompt} ${ans}`;
+          });
+        navigator.clipboard?.writeText(lines.join("\n")).then(() => {
+          showToast("Copied your answers to clipboard!");
+        });
+      }
       return;
     }
 
