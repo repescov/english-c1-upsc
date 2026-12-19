@@ -1,3 +1,5 @@
 .vercel
 .DS_Store
 Thumbs.db
+credentials.local.txt
+*.local.txt
