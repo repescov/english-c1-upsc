@@ -41,6 +41,12 @@
   padding: 0;
 }
 
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 body {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
@@ -48,6 +54,7 @@ body {
   line-height: 1.6;
   min-height: 100vh;
   transition: background 0.2s ease, color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Header */
@@ -1188,8 +1195,8 @@ body {
 
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr));
+  gap: 12px;
 }
 
 .menu-card {
@@ -1575,6 +1582,435 @@ body {
 
 .group-header.group-u4 {
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent-purple) 16%, var(--card)), var(--card));
+}
+
+/* ============================================================
+   Dashboard Hero: Stats + Search & Filter Bar
+   ============================================================ */
+.dashboard-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stat-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--card-soft);
+  border: 1px solid var(--border);
+}
+
+.stat-value {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.stat-value.green { color: var(--accent-green); }
+.stat-value.yellow { color: #facc15; }
+[data-theme="light"] .stat-value.yellow { color: #b45309; }
+.stat-value.blue { color: var(--accent-blue); }
+
+.stat-label {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.search-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+}
+
+.search-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 9px 12px 9px 34px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.search-input:focus {
+  border-color: var(--accent-blue);
+}
+
+.search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.88rem;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card-soft);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.filter-pill:hover {
+  border-color: var(--accent-blue);
+  color: var(--text);
+}
+
+.filter-pill.active {
+  background: var(--accent-blue-strong);
+  border-color: var(--accent-blue-strong);
+  color: #fff;
+}
+
+.empty-search {
+  text-align: center;
+  padding: 36px 20px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+/* ============================================================
+   Enhanced Mobile & Tablet Responsiveness
+   ============================================================ */
+@media (max-width: 720px) {
+  .hide-mobile {
+    display: none !important;
+  }
+
+  .header-inner {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 9px;
+  }
+
+  .brand h1 {
+    font-size: 0.96rem;
+    line-height: 1.2;
+  }
+
+  .brand .subtitle {
+    font-size: 0.72rem;
+  }
+
+  .badge {
+    padding: 4px 8px;
+    font-size: 0.76rem;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+    padding-top: 4px;
+    border-top: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  }
+
+  .score-pill {
+    padding: 4px 9px;
+    font-size: 0.75rem;
+  }
+
+  .sync-pill {
+    padding: 4px 8px;
+    font-size: 0.73rem;
+    max-width: 125px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 0.92rem;
+  }
+
+  .guest-banner-inner {
+    padding: 8px 14px;
+    font-size: 0.78rem;
+    gap: 8px;
+  }
+
+  .guest-banner-inner .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .container {
+    margin: 14px auto 36px;
+    padding: 0 12px;
+    gap: 14px;
+  }
+
+  .dashboard-controls {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .stat-tile {
+    padding: 8px 10px;
+  }
+
+  .stat-value {
+    font-size: 1rem;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+  }
+
+  .search-input-wrap {
+    min-width: 100%;
+  }
+
+  .search-input {
+    font-size: 16px;
+    padding: 9px 12px 9px 34px;
+  }
+
+  .filter-pills {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .filter-pill {
+    text-align: center;
+    padding: 7px 6px;
+    font-size: 0.74rem;
+  }
+
+  .group-header {
+    padding: 13px 14px;
+    gap: 10px;
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  .group-header h2 {
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+
+  .group-header .subtitle {
+    font-size: 0.75rem;
+    margin-top: 2px;
+  }
+
+  .group-meta {
+    flex-shrink: 0;
+    gap: 6px;
+  }
+
+  .group-progress-badge {
+    font-size: 0.7rem;
+    padding: 3px 7px;
+  }
+
+  .exercise-nav-bar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .exercise-nav-breadcrumb {
+    order: 3;
+    width: 100%;
+    font-size: 0.78rem;
+    padding-top: 6px;
+    border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  }
+
+  .exercise-card {
+    padding: 14px 12px;
+  }
+
+  .exercise-header {
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+  }
+
+  .exercise-title h3 {
+    font-size: 0.96rem;
+    line-height: 1.35;
+  }
+
+  .exercise-actions {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .exercise-actions .btn {
+    flex: 1 1 auto;
+    text-align: center;
+    min-height: 36px;
+    padding: 7px 10px;
+  }
+
+  /* Give item text & inputs full width on mobile */
+  .item-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 8px;
+    padding: 10px;
+    align-items: start;
+  }
+
+  .item-row .item-num {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 22px;
+    padding-top: 2px;
+  }
+
+  .item-row .item-body {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 0.93rem;
+    min-width: 0;
+    word-wrap: break-word;
+  }
+
+  .item-row > .hint-btn {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    margin-top: 2px;
+  }
+
+  .item-row.order-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pair-sub {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+
+  .pair-sub .item-body {
+    min-width: 0;
+    flex: 1 1 200px;
+  }
+
+  /* Prevent iOS auto-zoom & horizontal overflow on all form controls */
+  .blank-input,
+  .open-4c-input,
+  .open-card textarea,
+  .open-card select,
+  .match-select,
+  .form-field input {
+    font-size: 16px;
+    max-width: 100%;
+  }
+
+  .blank-input.sm {
+    width: 105px;
+    min-width: 80px;
+  }
+
+  .blank-input.md,
+  .blank-input.lg {
+    width: 100%;
+    min-width: 0;
+    margin: 5px 0;
+    padding: 7px 10px;
+  }
+
+  .pron-row {
+    gap: 8px;
+  }
+
+  .sd-group {
+    margin-left: 0;
+  }
+
+  .choice-btn {
+    padding: 6px 11px;
+    font-size: 0.86rem;
+    margin: 2px 0;
+  }
+
+  .word-bank {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .word-chip {
+    font-size: 0.82rem;
+    padding: 6px 10px;
+  }
+
+  .match-options-box {
+    grid-template-columns: 1fr;
+    padding: 10px 12px;
+  }
+
+  .open-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-footer {
+    padding: 14px 12px 28px;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .footer-actions {
+    justify-content: center;
+  }
+
+  .modal-card {
+    padding: 18px 16px;
+  }
 }
 
 /* Responsive */

@@ -984,6 +984,8 @@ function loadTheme() {
 let state = { ...createEmptyProgress(), theme: loadTheme() };
 let lastFocusedInput = null;
 let currentView = "menu"; // "menu" or exerciseId
+let menuSearch = "";
+let menuFilter = "all"; // "all" | "todo" | "partial" | "done"
 const openHints = new Set();
 const expandedGroups = new Set(); // collapsed by default
 
@@ -2758,13 +2760,72 @@ function renderSingleCard(exId) {
 }
 
 function renderMainMenu() {
-  return HOMEWORK_GROUPS.map((group) => {
-    let completedCount = 0;
-    const cardsHtml = group.exercises
-      .map((ex) => {
-        const prog = getExerciseProgress(ex.id);
-        if (prog.status === "done") completedCount++;
+  let allDone = 0;
+  let allPartial = 0;
+  const totalExCount = ALL_EXERCISES.length;
 
+  const progressMap = {};
+  ALL_EXERCISES.forEach((ex) => {
+    const p = getExerciseProgress(ex.id);
+    progressMap[ex.id] = p;
+    if (p.status === "done") allDone++;
+    else if (p.status === "partial") allPartial++;
+  });
+
+  const q = normalize(menuSearch);
+  const isFiltering = Boolean(q) || menuFilter !== "all";
+
+  const controlsHtml = `
+    <div class="dashboard-controls">
+      <div class="stats-strip">
+        <div class="stat-tile">
+          <span class="stat-value green">${allDone}</span>
+          <span class="stat-label">✓ Rezolvate</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-value yellow">${allPartial}</span>
+          <span class="stat-label">◐ Parțial</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-value blue">${totalExCount}</span>
+          <span class="stat-label">Total exerciții</span>
+        </div>
+      </div>
+
+      <div class="search-filter-row">
+        <div class="search-input-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="search" id="menu-search-input" class="search-input" value="${escapeHtml(menuSearch)}" placeholder="Caută unitate, pagină (ex: p. 44, inversion, 9B)..." autocomplete="off" />
+        </div>
+        <div class="filter-pills">
+          <button type="button" class="filter-pill ${menuFilter === "all" ? "active" : ""}" data-menu-filter="all">Toate</button>
+          <button type="button" class="filter-pill ${menuFilter === "todo" ? "active" : ""}" data-menu-filter="todo">Noi</button>
+          <button type="button" class="filter-pill ${menuFilter === "partial" ? "active" : ""}" data-menu-filter="partial">Parțial</button>
+          <button type="button" class="filter-pill ${menuFilter === "done" ? "active" : ""}" data-menu-filter="done">Gata</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const groupsHtml = HOMEWORK_GROUPS.map((group) => {
+    let completedCount = 0;
+    group.exercises.forEach((ex) => {
+      if (progressMap[ex.id].status === "done") completedCount++;
+    });
+
+    const visibleExercises = group.exercises.filter((ex) => {
+      const prog = progressMap[ex.id];
+      if (menuFilter !== "all" && prog.status !== menuFilter) return false;
+      if (!q) return true;
+      const hay = normalize(`${group.title} ${group.subtitle} ${ex.unit} ${ex.code} ${ex.page} ${ex.title} ${ex.desc}`);
+      return hay.includes(q);
+    });
+
+    if (isFiltering && visibleExercises.length === 0) return "";
+
+    const cardsHtml = visibleExercises
+      .map((ex) => {
+        const prog = progressMap[ex.id];
         const statusMeta =
           prog.status === "done"
             ? { cls: "done", label: "✓ Rezolvat" }
@@ -2772,7 +2833,7 @@ function renderMainMenu() {
             ? { cls: "partial", label: "◐ Parțial" }
             : { cls: "todo", label: "○ Neînceput" };
 
-        const unitCls = ex.unit.startsWith("4") ? "badge-u4" : ex.unit.includes("&") || ex.unit.includes("1–3") ? "badge-rev" : ex.unit === "3B" ? "badge-3b" : "badge-3a";
+        const unitCls = ex.unit.startsWith("4") || ex.unit.startsWith("7") || ex.unit.startsWith("9") ? "badge-u4" : ex.unit.includes("&") || ex.unit.includes("1–") ? "badge-rev" : ex.unit.endsWith("B") ? "badge-3b" : "badge-3a";
         const progressLabel = prog.isOpen
           ? `${prog.filled} / ${prog.total} scrise`
           : `${prog.correct} / ${prog.total} corecte`;
@@ -2796,7 +2857,7 @@ function renderMainMenu() {
       })
       .join("");
 
-    const isOpen = expandedGroups.has(group.id);
+    const isOpen = isFiltering || expandedGroups.has(group.id);
 
     return `
       <section class="homework-group">
@@ -2806,13 +2867,17 @@ function renderMainMenu() {
             <p class="subtitle">${group.subtitle}</p>
           </div>
           <div class="group-meta">
-            <span class="group-progress-badge">${completedCount} / ${group.exercises.length} rezolvate</span>
+            <span class="group-progress-badge">${completedCount} / ${group.exercises.length}</span>
             <span class="group-chevron" aria-hidden="true">▸</span>
           </div>
         </button>
         <div class="menu-grid" ${isOpen ? "" : "hidden"}>${cardsHtml}</div>
       </section>`;
-  }).join("");
+  })
+    .filter(Boolean)
+    .join("");
+
+  return controlsHtml + (groupsHtml || `<div class="empty-search">Niciun exercițiu nu corespunde filtrului ales.</div>`);
 }
 
 function renderExerciseView(exId) {
@@ -2863,6 +2928,17 @@ function initEvents() {
 
   // Save text inputs live
   root.addEventListener("input", (e) => {
+    if (e.target.id === "menu-search-input") {
+      menuSearch = e.target.value;
+      const pos = e.target.selectionStart;
+      renderApp();
+      const input = document.getElementById("menu-search-input");
+      if (input) {
+        input.focus();
+        if (pos !== null) input.setSelectionRange(pos, pos);
+      }
+      return;
+    }
     if (e.target.matches("input.blank-input")) {
       const id = e.target.dataset.id;
       const sec = e.target.dataset.section;
@@ -2900,6 +2976,13 @@ function initEvents() {
 
   // Click delegation
   root.addEventListener("click", (e) => {
+    const filterBtn = e.target.closest("button[data-menu-filter]");
+    if (filterBtn) {
+      menuFilter = filterBtn.dataset.menuFilter;
+      renderApp();
+      return;
+    }
+
     const toggleGroupBtn = e.target.closest("button[data-toggle-group]");
     if (toggleGroupBtn) {
       const gid = toggleGroupBtn.dataset.toggleGroup;
