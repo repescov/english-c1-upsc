@@ -1906,7 +1906,10 @@ function initEvents() {
         const { data, error } = await sbClient.auth.signUp({
           email,
           password,
-          options: { data: { full_name: fullName } }
+          options: {
+            data: { full_name: fullName },
+            emailRedirectTo: window.location.origin
+          }
         });
         if (error) throw error;
         if (data?.session) {
