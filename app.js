@@ -988,6 +988,7 @@ let menuSearch = "";
 let menuFilter = "all"; // "all" | "todo" | "partial" | "done"
 const openHints = new Set();
 const expandedGroups = new Set(); // collapsed by default
+let previousCategoryOpen = false; // "Teme precedente" separate category collapsed by default
 
 function renderHintBtn(key) {
   if (!HINTS[key]) return "";
@@ -2807,7 +2808,7 @@ function renderMainMenu() {
     </div>
   `;
 
-  const groupsHtml = HOMEWORK_GROUPS.map((group) => {
+  const renderGroupSection = (group) => {
     let completedCount = 0;
     group.exercises.forEach((ex) => {
       if (progressMap[ex.id].status === "done") completedCount++;
@@ -2833,7 +2834,16 @@ function renderMainMenu() {
             ? { cls: "partial", label: "◐ Parțial" }
             : { cls: "todo", label: "○ Neînceput" };
 
-        const unitCls = ex.unit.startsWith("4") || ex.unit.startsWith("7") || ex.unit.startsWith("9") ? "badge-u4" : ex.unit.includes("&") || ex.unit.includes("1–") ? "badge-rev" : ex.unit.endsWith("B") ? "badge-3b" : "badge-3a";
+        const unitCls =
+          ex.unit.includes("&") || ex.unit.includes("1–") || ex.unit.startsWith("CE") || ex.unit.startsWith("Rev")
+            ? "badge-rev"
+            : group.category === "previous"
+            ? "badge-prev"
+            : ex.unit.startsWith("4") || ex.unit.startsWith("7") || ex.unit.startsWith("9")
+            ? "badge-u4"
+            : ex.unit.endsWith("B")
+            ? "badge-3b"
+            : "badge-3a";
         const progressLabel = prog.isOpen
           ? `${prog.filled} / ${prog.total} scrise`
           : `${prog.correct} / ${prog.total} corecte`;
@@ -2873,11 +2883,54 @@ function renderMainMenu() {
         </button>
         <div class="menu-grid" ${isOpen ? "" : "hidden"}>${cardsHtml}</div>
       </section>`;
-  })
-    .filter(Boolean)
-    .join("");
+  };
 
-  return controlsHtml + (groupsHtml || `<div class="empty-search">Niciun exercițiu nu corespunde filtrului ales.</div>`);
+  const previousGroups = HOMEWORK_GROUPS.filter((g) => g.category === "previous");
+  const mainGroups = HOMEWORK_GROUPS.filter((g) => g.category !== "previous");
+
+  const prevGroupsHtml = previousGroups.map(renderGroupSection).filter(Boolean).join("");
+  const mainGroupsHtml = mainGroups.map(renderGroupSection).filter(Boolean).join("");
+
+  let prevCategoryHtml = "";
+  if (previousGroups.length > 0 && (!isFiltering || prevGroupsHtml)) {
+    let prevDone = 0;
+    let prevTotal = 0;
+    previousGroups.forEach((g) => {
+      g.exercises.forEach((ex) => {
+        prevTotal++;
+        if (progressMap[ex.id].status === "done") prevDone++;
+      });
+    });
+    const prevCatOpen = isFiltering || previousCategoryOpen;
+    prevCategoryHtml = `
+      <section class="category-panel category-previous">
+        <button type="button" class="category-header ${prevCatOpen ? "expanded" : ""}" id="toggle-prev-category" aria-expanded="${prevCatOpen}">
+          <div class="category-header-left">
+            <span class="category-icon" aria-hidden="true">📚</span>
+            <div>
+              <span class="category-kicker">Categorie aparte</span>
+              <h2>Teme precedente · Unitățile 1, 2 &amp; 3A (Part 1)</h2>
+              <p class="subtitle">Exercițiile anterioare din Workbook (Unit 1A–3A, WB pp. 4–19)</p>
+            </div>
+          </div>
+          <div class="group-meta">
+            <span class="group-progress-badge">${prevDone} / ${prevTotal}</span>
+            <span class="group-chevron" aria-hidden="true">▸</span>
+          </div>
+        </button>
+        <div class="category-body" ${prevCatOpen ? "" : "hidden"}>
+          ${prevGroupsHtml}
+        </div>
+      </section>`;
+  }
+
+  const mainSectionHtml = mainGroupsHtml
+    ? `<div class="category-divider"><span>Teme curente &amp; următoare (WB pp. 19–73)</span></div>${mainGroupsHtml}`
+    : "";
+
+  const combinedHtml = prevCategoryHtml + mainSectionHtml;
+
+  return controlsHtml + (combinedHtml || `<div class="empty-search">Niciun exercițiu nu corespunde filtrului ales.</div>`);
 }
 
 function renderExerciseView(exId) {
@@ -2979,6 +3032,12 @@ function initEvents() {
     const filterBtn = e.target.closest("button[data-menu-filter]");
     if (filterBtn) {
       menuFilter = filterBtn.dataset.menuFilter;
+      renderApp();
+      return;
+    }
+
+    if (e.target.closest("#toggle-prev-category")) {
+      previousCategoryOpen = !previousCategoryOpen;
       renderApp();
       return;
     }
