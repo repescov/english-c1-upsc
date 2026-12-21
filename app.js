@@ -904,10 +904,35 @@ const DATA = {
 
 const HOMEWORK_GROUPS = [
   {
+    id: "tema-23-12-2026",
+    title: "Tema 23.12.2026",
+    subtitle: "Unit 3B · Pronunciation Ex. 2 & Language in Context Ex. 3 (WB p. 22)",
+    style: "group-main",
+    exercises: [
+      { id: "pron2a", code: "2a", unit: "3B", page: "WB p. 22", title: "Pronunciation: word stress", desc: "Mark stressed syllables & choose Same (S) or Different (D)" },
+      { id: "lic3", code: "3", unit: "3B", page: "WB p. 22", title: "Language in Context: history", desc: "Word bank + Noun (N), Verb (V), or Adjective (A)" }
+    ]
+  },
+  {
+    id: "unit-3b-next",
+    title: "Unit 3B · Următoarele exerciții",
+    subtitle: "Grammar: Discourse Markers (WB pp. 22–23)",
+    style: "group-next",
+    exercises: [
+      { id: "grammar4a", code: "4a", unit: "3B", page: "WB p. 22", title: "Grammar: discourse markers (choice)", desc: "Circle the correct discourse marker (7 items)" },
+      { id: "grammar4b", code: "4b", unit: "3B", page: "WB p. 23", title: "Grammar: discourse markers (dialogues)", desc: "Complete conversations with a discourse marker (9 items)" },
+      { id: "grammar4c", code: "4c", unit: "3B", page: "WB p. 23", title: "Grammar: complete sentences (open)", desc: "Finish 8 sentences with discourse markers in your own words" }
+    ]
+  }
+];
+
+const PAST_HOMEWORK_GROUPS = [
+  {
     id: "tema-21-12-2026",
+    category: "previous",
     title: "Tema 21.12.2026",
     subtitle: "Unit 3A & 3B · Grammar Ex. 5 & Vocabulary (WB pp. 19–21)",
-    style: "group-main",
+    style: "group-prev",
     exercises: [
       { id: "vocab3c", code: "3c", unit: "3A", page: "WB p. 19", title: "Vocabulary: phrases with get", desc: "Complete sentences with a particle (11 items)" },
       { id: "grammar5a", code: "5a", unit: "3A", page: "WB p. 19", title: "Grammar: get (word order)", desc: "Order the words to complete the sentences (7 items)" },
@@ -917,19 +942,6 @@ const HOMEWORK_GROUPS = [
       { id: "vocab1a", code: "1a", unit: "3B", page: "WB p. 21", title: "Vocabulary: conflict & warfare", desc: "Complete sentences from the word bank (9 items)" },
       { id: "vocab1b", code: "1b", unit: "3B", page: "WB p. 21", title: "Vocabulary: conflict & warfare", desc: "Complete words from letter clues (10 items)" },
       { id: "vocab1c", code: "1c", unit: "3B", page: "WB p. 21", title: "Vocabulary: literal vs. metaphorical", desc: "Verb forms + circle metaphorical sentences (7 pairs)" }
-    ]
-  },
-  {
-    id: "unit-3b-next",
-    title: "Unit 3B · Următoarele exerciții",
-    subtitle: "Pronunciation, Language in Context & Discourse Markers (WB pp. 22–23)",
-    style: "group-next",
-    exercises: [
-      { id: "pron2a", code: "2a", unit: "3B", page: "WB p. 22", title: "Pronunciation: word stress", desc: "Mark stressed syllables & choose Same (S) or Different (D)" },
-      { id: "lic3", code: "3", unit: "3B", page: "WB p. 22", title: "Language in Context: history", desc: "Word bank + Noun (N), Verb (V), or Adjective (A)" },
-      { id: "grammar4a", code: "4a", unit: "3B", page: "WB p. 22", title: "Grammar: discourse markers (choice)", desc: "Circle the correct discourse marker (7 items)" },
-      { id: "grammar4b", code: "4b", unit: "3B", page: "WB p. 23", title: "Grammar: discourse markers (dialogues)", desc: "Complete conversations with a discourse marker (9 items)" },
-      { id: "grammar4c", code: "4c", unit: "3B", page: "WB p. 23", title: "Grammar: complete sentences (open)", desc: "Finish 8 sentences with discourse markers in your own words" }
     ]
   }
 ];
@@ -955,6 +967,12 @@ const GENERIC_WORD_BANKS = [];
       g.exercises.forEach((ex) => ALL_EXERCISES.push({ ...ex, groupTitle: g.title }));
     });
   }
+});
+
+// Append past homework groups after previous units so chronological order (pp. 4–21) is preserved
+PAST_HOMEWORK_GROUPS.forEach((g) => {
+  HOMEWORK_GROUPS.push(g);
+  g.exercises.forEach((ex) => ALL_EXERCISES.push({ ...ex, groupTitle: g.title }));
 });
 
 const THEME_KEY = "ef4_adv_wb_theme";
@@ -2909,8 +2927,8 @@ function renderMainMenu() {
             <span class="category-icon" aria-hidden="true">📚</span>
             <div>
               <span class="category-kicker">Categorie aparte</span>
-              <h2>Teme precedente · Unitățile 1, 2 &amp; 3A (Part 1)</h2>
-              <p class="subtitle">Exercițiile anterioare din Workbook (Unit 1A–3A, WB pp. 4–19)</p>
+              <h2>Teme precedente · Unitățile 1, 2, 3A &amp; 3B (Part 1)</h2>
+              <p class="subtitle">Exercițiile anterioare &amp; Tema 21.12.2026 (Unit 1A–3B, WB pp. 4–21)</p>
             </div>
           </div>
           <div class="group-meta">
@@ -2925,7 +2943,7 @@ function renderMainMenu() {
   }
 
   const mainSectionHtml = mainGroupsHtml
-    ? `<div class="category-divider"><span>Teme curente &amp; următoare (WB pp. 19–73)</span></div>${mainGroupsHtml}`
+    ? `<div class="category-divider"><span>Teme curente &amp; următoare (WB pp. 22–73)</span></div>${mainGroupsHtml}`
     : "";
 
   const combinedHtml = prevCategoryHtml + mainSectionHtml;
