@@ -904,20 +904,10 @@ const DATA = {
 
 const HOMEWORK_GROUPS = [
   {
-    id: "tema-23-12-2026",
-    title: "Tema 23.12.2026",
-    subtitle: "Unit 3B · Pronunciation Ex. 2 & Language in Context Ex. 3 (WB p. 22)",
+    id: "tema-11-01-2027",
+    title: "Tema 11.01.2027",
+    subtitle: "Unit 3B · Grammar: Discourse Markers Ex. 4a–4c (WB pp. 22–23)",
     style: "group-main",
-    exercises: [
-      { id: "pron2a", code: "2a", unit: "3B", page: "WB p. 22", title: "Pronunciation: word stress", desc: "Mark stressed syllables & choose Same (S) or Different (D)" },
-      { id: "lic3", code: "3", unit: "3B", page: "WB p. 22", title: "Language in Context: history", desc: "Word bank + Noun (N), Verb (V), or Adjective (A)" }
-    ]
-  },
-  {
-    id: "unit-3b-next",
-    title: "Unit 3B · Următoarele exerciții",
-    subtitle: "Grammar: Discourse Markers (WB pp. 22–23)",
-    style: "group-next",
     exercises: [
       { id: "grammar4a", code: "4a", unit: "3B", page: "WB p. 22", title: "Grammar: discourse markers (choice)", desc: "Circle the correct discourse marker (7 items)" },
       { id: "grammar4b", code: "4b", unit: "3B", page: "WB p. 23", title: "Grammar: discourse markers (dialogues)", desc: "Complete conversations with a discourse marker (9 items)" },
@@ -942,6 +932,17 @@ const PAST_HOMEWORK_GROUPS = [
       { id: "vocab1a", code: "1a", unit: "3B", page: "WB p. 21", title: "Vocabulary: conflict & warfare", desc: "Complete sentences from the word bank (9 items)" },
       { id: "vocab1b", code: "1b", unit: "3B", page: "WB p. 21", title: "Vocabulary: conflict & warfare", desc: "Complete words from letter clues (10 items)" },
       { id: "vocab1c", code: "1c", unit: "3B", page: "WB p. 21", title: "Vocabulary: literal vs. metaphorical", desc: "Verb forms + circle metaphorical sentences (7 pairs)" }
+    ]
+  },
+  {
+    id: "tema-23-12-2026",
+    category: "previous",
+    title: "Tema 23.12.2026",
+    subtitle: "Unit 3B · Pronunciation Ex. 2 & Language in Context Ex. 3 (WB p. 22)",
+    style: "group-prev",
+    exercises: [
+      { id: "pron2a", code: "2a", unit: "3B", page: "WB p. 22", title: "Pronunciation: word stress", desc: "Mark stressed syllables & choose Same (S) or Different (D)" },
+      { id: "lic3", code: "3", unit: "3B", page: "WB p. 22", title: "Language in Context: history", desc: "Word bank + Noun (N), Verb (V), or Adjective (A)" }
     ]
   }
 ];
@@ -2928,7 +2929,7 @@ function renderMainMenu() {
             <div>
               <span class="category-kicker">Categorie aparte</span>
               <h2>Teme precedente · Unitățile 1, 2, 3A &amp; 3B (Part 1)</h2>
-              <p class="subtitle">Exercițiile anterioare &amp; Tema 21.12.2026 (Unit 1A–3B, WB pp. 4–21)</p>
+              <p class="subtitle">Exercițiile anterioare &amp; Temele 21.12 / 23.12.2026 (Unit 1A–3B, WB pp. 4–22)</p>
             </div>
           </div>
           <div class="group-meta">
